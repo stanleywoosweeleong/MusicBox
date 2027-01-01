@@ -89,6 +89,8 @@ header button{min-width:46px;padding:6px 8px;font-weight:700;display:grid;place-
 .tabs{display:flex;gap:6px;margin:12px 0 10px}.tabs button{flex:1 1 auto;padding:6px 4px;font-weight:700}
 .row{display:flex;gap:8px;overflow-x:auto;scrollbar-width:thin;scrollbar-color:var(--acc) transparent;padding:3px 3px 8px;height:7rem;align-items:stretch}
 .row>button{flex:none;text-align:left;line-height:1.2;width:10.2rem}.row b{display:block;font-size:1.08rem}.row small{font-size:.92rem}
+/* stays in view while the dancers slide past it */
+.row>.many{position:sticky;left:-3px;z-index:1;width:auto;min-width:5.4rem;box-shadow:0 0 0 4px var(--pan)}
 .row .pic{padding:5px;width:8.6rem;text-align:center;font-weight:700;display:flex;flex-direction:column;gap:4px}.pic canvas{width:100%;flex:1;height:0;border-radius:3px}
 #p3{gap:22px}fieldset{border:0;margin:0;padding:0;flex:none}legend{padding:0;margin-bottom:6px;font-weight:700}fieldset div{display:flex;gap:6px}
 input[type=range]{width:170px;height:46px;accent-color:var(--acc);margin:0}
@@ -105,7 +107,7 @@ body{display:grid;grid-template:auto minmax(0,1fr)/minmax(0,1fr) auto}#stage{gri
 .tabs [role=tab]{display:none}.tabs{margin:0}#hide,#show{right:auto;left:16px}
 .dh{display:block;margin:14px 0 8px;font:400 1.35rem/1.1 "Elsie Swash Caps","XiaoWei Titles",serif}
 #p0,#p1,#p2,#p3,#p4{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;height:auto;overflow:visible;padding:0}
-#p0>button,#p1>button,#p2>button,#p4>button{width:auto;padding:9px 12px}#p2>button{padding:5px 5px 7px}#p2 canvas{display:block;flex:none;height:auto;aspect-ratio:2}
+#p0>button,#p1>button,#p2>button,#p4>button{width:auto;padding:9px 12px}#p1>.many{position:static;grid-column:1/-1;box-shadow:none}#p2>button{padding:5px 5px 7px}#p2 canvas{display:block;flex:none;height:auto;aspect-ratio:2}
 #p3{grid-template-columns:minmax(0,1fr);gap:14px}fieldset div{flex-wrap:wrap}fieldset div button{flex:1}#vol{width:100%}#p3 fieldset{width:100%;min-inline-size:0}#p3 #box{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 .foot{display:block;margin-top:18px}}
 @media(min-width:1000px) and (min-height:700px){h1{font-size:2.6rem}header{padding:22px 24px 0}}
@@ -143,9 +145,9 @@ body{display:grid;grid-template:auto minmax(0,1fr)/minmax(0,1fr) auto}#stage{gri
 const $=i=>document.getElementById(i),PI=Math.PI,TAU=PI*2,clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 /* ---------- words ---------- */
 const T={
-zh:{code:'中文',title:'旧时光八音盒',wind:'上发条',t4:'节日',design:'款式',t0:'乐曲',t1:'舞者',t2:'背景',t3:'音乐盒',hide:'隐藏',show:'显示控制',vol:'音量',wood:'木材',speed:'速度',len:'上一次发条可播放',order:'一曲结束后',one:'单人',two:'双人',nogl:'此设备无法显示立体画面，音乐仍可播放。',play:'播放',pause:'暂停',hide2:'隐藏控制',language:'语言',size:'字体大小',close:'关闭',share:'分享这个软件',scanHint:'用手机相机扫这个码，就能打开软件。',moreApps:'更多软件：',shareWa:'分享到 WhatsApp',copyLink:'复制链接',moreOptions:'其他分享方式',copied:'链接已复制。',copyFail:'复制不了，请长按上面的链接复制。',updateReady:'新版本已准备好。',refresh:'更新',shareMsg:'旧时光八音盒：上好发条，选舞者，听经典老曲，一年四季的节日都有。免费，离线也能用。'},
-en:{code:'EN',title:'Vintage Music Box',wind:'Wind up',t4:'Festivals',design:'Design',t0:'Tunes',t1:'Dancers',t2:'Scene',t3:'Box',hide:'Hide',show:'Show controls',vol:'Volume',wood:'Wood',speed:'Speed',len:'One winding plays',order:'After each tune',one:'One dancer',two:'Two dancers',nogl:'This device cannot show the 3D box. The music still plays.',play:'Play',pause:'Pause',hide2:'Hide controls',language:'Language',size:'Text size',close:'Close',share:'Share this app',scanHint:'Scan this code with a phone camera to open the app.',moreApps:'More apps:',shareWa:'Share on WhatsApp',copyLink:'Copy link',moreOptions:'More ways to share',copied:'Link copied.',copyFail:'Could not copy. Press and hold the link above to copy it.',updateReady:'A new version is ready.',refresh:'Update',shareMsg:'Vintage Music Box: wind the key, choose your dancers and listen to the old tunes. Free, and works offline.'},
-ms:{code:'BM',title:'Kotak Muzik Klasik',wind:'Putar kunci',t4:'Perayaan',design:'Reka bentuk',t0:'Lagu',t1:'Penari',t2:'Latar',t3:'Kotak',hide:'Sorok',show:'Papar kawalan',vol:'Kelantangan',wood:'Kayu',speed:'Kelajuan',len:'Tempoh satu putaran kunci',order:'Selepas setiap lagu',one:'Seorang penari',two:'Dua penari',nogl:'Peranti ini tidak dapat memaparkan kotak 3D. Muzik masih boleh dimainkan.',play:'Main',pause:'Jeda',hide2:'Sorok kawalan',language:'Bahasa',size:'Saiz teks',close:'Tutup',share:'Kongsi aplikasi ini',scanHint:'Imbas kod ini dengan kamera telefon untuk membuka aplikasi.',moreApps:'Lagi aplikasi:',shareWa:'Kongsi di WhatsApp',copyLink:'Salin pautan',moreOptions:'Cara lain untuk berkongsi',copied:'Pautan disalin.',copyFail:'Tidak dapat menyalin. Tekan lama pautan di atas untuk menyalin.',updateReady:'Versi baharu sedia.',refresh:'Kemas kini',shareMsg:'Kotak Muzik Klasik: putar kunci, pilih penari dan dengar lagu-lagu lama. Percuma, dan boleh digunakan tanpa internet.'}};
+zh:{code:'中文',title:'旧时光八音盒',wind:'上发条',t4:'节日',design:'款式',t0:'乐曲',t1:'舞者',t2:'背景',t3:'音乐盒',hide:'隐藏',show:'显示控制',vol:'音量',wood:'木材',speed:'速度',len:'上一次发条可播放',order:'一曲结束后',one:'单人',two:'双人',many:'多人',nogl:'此设备无法显示立体画面，音乐仍可播放。',play:'播放',pause:'暂停',hide2:'隐藏控制',language:'语言',size:'字体大小',close:'关闭',share:'分享这个软件',scanHint:'用手机相机扫这个码，就能打开软件。',moreApps:'更多软件：',shareWa:'分享到 WhatsApp',copyLink:'复制链接',moreOptions:'其他分享方式',copied:'链接已复制。',copyFail:'复制不了，请长按上面的链接复制。',updateReady:'新版本已准备好。',refresh:'更新',shareMsg:'旧时光八音盒：上好发条，选舞者，听经典老曲，一年四季的节日都有。免费，离线也能用。'},
+en:{code:'EN',title:'Vintage Music Box',wind:'Wind up',t4:'Festivals',design:'Design',t0:'Tunes',t1:'Dancers',t2:'Scene',t3:'Box',hide:'Hide',show:'Show controls',vol:'Volume',wood:'Wood',speed:'Speed',len:'One winding plays',order:'After each tune',one:'One dancer',two:'Two dancers',many:'Group',nogl:'This device cannot show the 3D box. The music still plays.',play:'Play',pause:'Pause',hide2:'Hide controls',language:'Language',size:'Text size',close:'Close',share:'Share this app',scanHint:'Scan this code with a phone camera to open the app.',moreApps:'More apps:',shareWa:'Share on WhatsApp',copyLink:'Copy link',moreOptions:'More ways to share',copied:'Link copied.',copyFail:'Could not copy. Press and hold the link above to copy it.',updateReady:'A new version is ready.',refresh:'Update',shareMsg:'Vintage Music Box: wind the key, choose your dancers and listen to the old tunes. Free, and works offline.'},
+ms:{code:'BM',title:'Kotak Muzik Klasik',wind:'Putar kunci',t4:'Perayaan',design:'Reka bentuk',t0:'Lagu',t1:'Penari',t2:'Latar',t3:'Kotak',hide:'Sorok',show:'Papar kawalan',vol:'Kelantangan',wood:'Kayu',speed:'Kelajuan',len:'Tempoh satu putaran kunci',order:'Selepas setiap lagu',one:'Seorang penari',two:'Dua penari',many:'Ramai',nogl:'Peranti ini tidak dapat memaparkan kotak 3D. Muzik masih boleh dimainkan.',play:'Main',pause:'Jeda',hide2:'Sorok kawalan',language:'Bahasa',size:'Saiz teks',close:'Tutup',share:'Kongsi aplikasi ini',scanHint:'Imbas kod ini dengan kamera telefon untuk membuka aplikasi.',moreApps:'Lagi aplikasi:',shareWa:'Kongsi di WhatsApp',copyLink:'Salin pautan',moreOptions:'Cara lain untuk berkongsi',copied:'Pautan disalin.',copyFail:'Tidak dapat menyalin. Tekan lama pautan di atas untuk menyalin.',updateReady:'Versi baharu sedia.',refresh:'Kemas kini',shareMsg:'Kotak Muzik Klasik: putar kunci, pilih penari dan dengar lagu-lagu lama. Percuma, dan boleh digunakan tanpa internet.'}};
 const LI={zh:0,en:1,ms:2};
 /* ---------- tunes: note:length in units; every melody is out of copyright ---------- */
 const TUNES=[
@@ -1022,24 +1024,30 @@ const thumbs=[],thumb=i=>{if(!thumbs[i]){const k=thumbs[i]=document.createElemen
 const nm=o=>o.n[LI[S.lang||'en']];
 let tab=4;
 function newTune(){const t=tune();$('tn').textContent=nm(t);$('tc').textContent=t.c[LI[S.lang||'en']];G?.tune(t);[...$('p0').children].forEach((b,i)=>b.setAttribute('aria-pressed',i===S.tune))}
-function press(id,k){[...$(id).children].forEach((b,i)=>b.setAttribute('aria-pressed',i===S[k]))}
+/* the grand stage is the box with a whole company on it: the "many" button beside the dancers turns it on and off */
+const STAGE=BOXES.findIndex(b=>b.id==='stage');let before=0;
+function heads(){const w=T[S.lang||'en'],many=S.box===STAGE;[...$('p1').children].forEach(b=>{if(b.dataset.g)b.setAttribute('aria-pressed',many);else b.lastChild.textContent=many?w.many:DANCERS[b.dataset.i].two?w.two:w.one})}
+function press(id,k){[...$(id).children].forEach(b=>{if(b.dataset.i)b.setAttribute('aria-pressed',+b.dataset.i===S[k])});if(id==='box'||id==='p1')heads()}
 function skin(later){const s=SCENES[S.scene],r=document.documentElement.style;for(const k of['pan','btn','ink','acc','on','head'])r.setProperty('--'+k,s[k]);document.documentElement.classList.toggle('pale',s.fx==='snow');document.querySelector('meta[name=theme-color]').content=s.pan;if(!later)backdrop()} /* at the start the observer below paints it, once the page has its size */
 function words(){const w=T[S.lang||'en'],L=LI[S.lang||'en'];document.documentElement.lang={zh:'zh-CN',en:'en',ms:'ms'}[S.lang||'en'];document.querySelectorAll('[data-t]').forEach(e=>e.textContent=w[e.dataset.t]);document.querySelectorAll('[data-aria]').forEach(e=>e.setAttribute('aria-label',w[e.dataset.aria]));$('hide').firstChild.textContent=w.hide2;$('hide').setAttribute('aria-label',w.hide2);$('lang').textContent=w.code;$('msg').textContent=w.nogl;$('vol').setAttribute('aria-label',w.vol);
   const dt=new Intl.DateTimeFormat({zh:'zh-CN',en:'en-GB',ms:'ms-MY'}[S.lang||'en'],{day:'numeric',month:'long',timeZone:'UTC'}),mo=new Intl.DateTimeFormat({zh:'zh-CN',en:'en-GB',ms:'ms-MY'}[S.lang||'en'],{month:'long',timeZone:'UTC'}),ab=['约 ','about ','sekitar '][L];
   $('p4').innerHTML=EVENTS.map((e,i)=>`<button data-i="${i}"><b>${e.n[L]}</b><small>${!e.date?e.w[L]:e.only?mo.format(e.date):(e.near?ab:'')+dt.format(e.date)}</small></button>`).join('');
   $('p0').innerHTML=TUNES.map((t,i)=>`<button data-i="${i}"><b>${t.n[L]}</b><small>${t.c[L]}</small></button>`).join('');
-  $('p1').innerHTML=DANCERS.map((t,i)=>`<button data-i="${i}"><b>${t.n[L]}</b><small>${t.two?w.two:w.one}</small></button>`).join('');
+  $('p1').innerHTML=`<button class="many" data-g="1"><b>${w.many}</b><small>${BOXES[STAGE].n[L]}</small></button>`+DANCERS.map((t,i)=>`<button data-i="${i}"><b>${t.n[L]}</b><small></small></button>`).join('');
   $('p2').innerHTML=SCENES.map((t,i)=>`<button class="pic" data-i="${i}"><canvas width="260" height="130"></canvas>${t.n[L]}</button>`).join('');
   const pics=[...$('p2').children],one=()=>{const b=pics.shift();if(!b||!b.isConnected)return;b.firstChild.getContext('2d').drawImage(thumb(+b.dataset.i),0,0);setTimeout(one,thumbs.length<SCENES.length?30:0)};setTimeout(one,thumbs.length<SCENES.length?900:0);
   for(const[id,a]of[['box',BOXES],['wood',WOOD],['speed',SPEED],['len',LEN],['order',ORDER]]){$(id).innerHTML=a.map((t,i)=>`<button data-i="${i}">${t.n[L]}</button>`).join('');press(id,id)}
   press('p1','dance');press('p2','scene');press('p4','ev');newTune();playIcon()}
-function showTab(i){tab=i;document.querySelectorAll('[role=tab]').forEach(b=>b.setAttribute('aria-selected',+b.dataset.p===i));for(let k=0;k<5;k++)$('p'+k).hidden=k!==i;if(i!==3)requestAnimationFrame(()=>setTimeout(()=>{const p=$('p'+i),a=p.querySelector('[aria-pressed=true]');if(a)p.scrollLeft=a.offsetLeft-p.offsetLeft-40}))}
-const grp=(id,f)=>$(id).addEventListener('click',e=>{const b=e.target.closest('button');if(b)f(+b.dataset.i)});
+function showTab(i){tab=i;document.querySelectorAll('[role=tab]').forEach(b=>b.setAttribute('aria-selected',+b.dataset.p===i));for(let k=0;k<5;k++)$('p'+k).hidden=k!==i;if(i!==3)requestAnimationFrame(()=>setTimeout(()=>{const p=$('p'+i),a=p.querySelector('[data-i][aria-pressed=true]'),m=p.querySelector('.many');if(a)p.scrollLeft=a.offsetLeft-p.offsetLeft-(m?m.offsetWidth+12:40)}))}
+const grp=(id,f)=>$(id).addEventListener('click',e=>{const b=e.target.closest('button');if(b&&b.dataset.i)f(+b.dataset.i)});
 grp('p4',i=>{const e=EVENTS[i];S.ev=i;S.scene=e.sc;S.dance=e.d;S.box=e.b;press('box','box');press('p4','ev');press('p1','dance');press('p2','scene');G?.scene(SCENES[S.scene]);G?.dance(DANCERS[S.dance].id);G?.box(BOXES[S.box].id);skin();choose(e.t[0]);if(!on)start()});
 grp('p0',i=>{S.ev=-1;press('p4','ev');choose(i);if(!on)start()});
 grp('p1',i=>{if(BOXES[S.box].id==='nativity'){S.box=0;press('box','box');G?.box(BOXES[0].id)} /* nobody dances at the manger */
   S.dance=i;save();press('p1','dance');G?.dance(DANCERS[i].id)});
 grp('p2',i=>{S.scene=i;save();press('p2','scene');G?.scene(SCENES[i]);skin()});
+$('p1').addEventListener('click',e=>{if(!e.target.closest('.many'))return;
+  if(S.box===STAGE)S.box=before;else{before=BOXES[S.box].id==='nativity'?0:S.box;S.box=STAGE}
+  save();press('box','box');G?.box(BOXES[S.box].id)});
 grp('box',i=>{S.box=i;save();press('box','box');G?.box(BOXES[i].id)});
 grp('wood',i=>{S.wood=i;save();press('wood','wood');G?.wood(WOOD[i])});
 grp('speed',i=>{S.speed=i;save();press('speed','speed')});
