@@ -10,4 +10,4 @@ A 3D wind-up music box with dancing porcelain figures, painted scenes and a cale
 - **Adding a festival:** add an entry to `EVENTS`. Chinese New Year dates are in a table up to 2036; the other moving feasts are worked out each year.
 - **Sound** is made in the app, tooth by tooth. There are no recordings.
 
-Libraries and fonts: three.js (MIT); Elsie Swash Caps, Alegreya Sans and ZCOOL XiaoWei (SIL Open Font License 1.1; XiaoWei is cut down to the characters used).
+Libraries and fonts: three.js r160 (MIT), with its one-line "deprecated" console notice taken out; Elsie Swash Caps, Alegreya Sans and ZCOOL XiaoWei (SIL Open Font License 1.1; XiaoWei is cut down to the characters used).

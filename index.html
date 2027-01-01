@@ -12,7 +12,7 @@
 <meta property="og:image" content="https://stanleywoosweeleong.github.io/MusicBox/icons/music-box-preview.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#5a2230">
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icons/music-box-dancer-favicon-64.png" type="image/png" sizes="64x64"><link rel="apple-touch-icon" href="icons/music-box-dancer-apple-touch-icon.png">
-<meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Music Box">
+<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Music Box">
 <style>
 @font-face{font-family:"Elsie Swash Caps";src:url(fonts/elsie-swash-caps-latin-400-normal.woff2) format("woff2");font-display:swap}
 @font-face{font-family:"XiaoWei Titles";src:url(fonts/xiaowei-titles.woff2) format("woff2");font-display:swap}
@@ -23,7 +23,7 @@
 html,body{height:100%}html{font-size:17px}html.big{font-size:20px}
 body{margin:0;overflow:hidden;background:var(--pan);color:var(--ink);font:500 1rem/1.35 "Alegreya Sans","PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif;display:flex;flex-direction:column}
 h1,.tune b{font-family:"Elsie Swash Caps","XiaoWei Titles","Songti SC",serif;font-weight:400}
-button{font:inherit;color:inherit;border:0;cursor:pointer;border-radius:5px;min-height:46px;background:var(--btn);padding:6px 14px;touch-action:manipulation}
+button{-webkit-tap-highlight-color:transparent;font:inherit;color:inherit;border:0;cursor:pointer;border-radius:5px;min-height:46px;background:var(--btn);padding:6px 14px;touch-action:manipulation}
 button:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 button[aria-pressed=true],button[aria-selected=true]{background:var(--acc);color:var(--on)}
 [hidden]{display:none!important}
@@ -72,10 +72,11 @@ header button{min-width:46px;padding:6px 8px;font-weight:700;display:grid;place-
 #stage canvas{position:absolute;inset:0;width:100%!important;height:100%!important;display:block}
 #msg{position:absolute;inset:auto 16px 20px;text-align:center;font-weight:700}
 #show,#hide{position:absolute;right:16px;bottom:12px}#show,#hide{background:color-mix(in srgb,var(--pan) 16%,transparent);font-weight:700;color:var(--ink);--g:var(--pan);text-shadow:0 0 2px var(--g),0 0 4px var(--g),0 0 8px var(--g),0 0 14px var(--g)}html.pale #show,html.pale #hide{color:var(--pan);--g:#fff}/* pale: a snowy floor needs dark letters */
+@media(max-width:359px){header{gap:4px;padding-left:10px;padding-right:10px}header button{min-width:42px;padding:6px 4px}h1{font-size:16px;padding:.42em .4em .36em}}
 </style>
 <canvas id="back" aria-hidden="true"></canvas>
 <header><h1 data-t="title">Vintage Music Box</h1><button id="lang" data-aria="language">EN</button><button id="aa" data-aria="size">Aa</button><button id="shareBtn" data-aria="share" aria-haspopup="dialog"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="2.6"/><circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="19" r="2.6"/><path d="M8.3 10.8l7.4-4.3M8.3 13.2l7.4 4.3"/></svg></button></header>
-<main id="stage"><p id="msg" hidden></p><button id="hide"></button><button id="show" hidden data-t="show">Show controls</button></main>
+<main id="stage"><p id="msg" hidden></p><button id="hide"><span></span><svg width="24" height="24" viewBox="0 0 24 24" style="fill:none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8l7 8 7-8"/></svg></button><button id="show" hidden data-t="show">Show controls</button></main>
 
 <style>
 #panel{background:var(--pan);padding:12px max(16px,calc(50vw - 480px)) max(14px,env(safe-area-inset-bottom,0px));z-index:2}
@@ -91,7 +92,9 @@ header button{min-width:46px;padding:6px 8px;font-weight:700;display:grid;place-
 .row .pic{padding:5px;width:8.6rem;text-align:center;font-weight:700;display:flex;flex-direction:column;gap:4px}.pic canvas{width:100%;flex:1;height:0;border-radius:3px}
 #p3{gap:22px}fieldset{border:0;margin:0;padding:0;flex:none}legend{padding:0;margin-bottom:6px;font-weight:700}fieldset div{display:flex;gap:6px}
 input[type=range]{width:170px;height:46px;accent-color:var(--acc);margin:0}
-@media(max-width:520px){.tabs button{padding:6px 2px;font-size:.97rem}html.big .tabs{flex-wrap:wrap}.bar{flex-wrap:wrap;gap:6px 10px}.tune{order:-1;flex:0 0 100%;display:flex;flex-wrap:wrap;align-items:baseline;gap:0 10px}#wind{margin-left:auto}#play{width:54px;height:54px}.tabs{margin:10px 0 8px;gap:5px}.row{height:6.2rem}}
+#hide svg{display:none}
+/* phone: a small arrow in the corner, so that nothing covers the box or its key */
+@media(max-width:520px){#hide{right:6px;bottom:6px;width:46px;padding:0;display:grid;place-items:center}#hide span{display:none}#hide svg{display:block;filter:drop-shadow(0 0 2px var(--g)) drop-shadow(0 0 4px var(--g))}.tabs button{padding:6px 2px;font-size:.97rem}html.big .tabs{flex-wrap:wrap}.bar{flex-wrap:wrap;gap:6px 10px}.tune{order:-1;flex:0 0 100%;display:flex;flex-wrap:wrap;align-items:baseline;gap:0 10px}#wind{margin-left:auto}#play{width:54px;height:54px}.tabs{margin:10px 0 8px;gap:5px}.row{height:6.2rem}}
 @media(max-height:620px){.row{height:5.6rem}.pic canvas{display:none}.pic{justify-content:center}}
 .dh,.foot{display:none}.wb-row{margin:0;font-size:1rem}.wb-link{font-weight:700;color:inherit;overflow-wrap:anywhere}
 /* desktop view (and a phone lying on its side): the box fills the left, every control stands open on the right */
@@ -695,7 +698,7 @@ let tab=4;
 function newTune(){const t=tune();$('tn').textContent=nm(t);$('tc').textContent=t.c[LI[S.lang||'en']];G?.tune(t);[...$('p0').children].forEach((b,i)=>b.setAttribute('aria-pressed',i===S.tune))}
 function press(id,k){[...$(id).children].forEach((b,i)=>b.setAttribute('aria-pressed',i===S[k]))}
 function skin(){const s=SCENES[S.scene],r=document.documentElement.style;for(const k of['pan','btn','ink','acc','on','head'])r.setProperty('--'+k,s[k]);document.documentElement.classList.toggle('pale',s.fx==='snow');document.querySelector('meta[name=theme-color]').content=s.pan;backdrop()}
-function words(){const w=T[S.lang||'en'],L=LI[S.lang||'en'];document.documentElement.lang={zh:'zh-CN',en:'en',ms:'ms'}[S.lang||'en'];document.querySelectorAll('[data-t]').forEach(e=>e.textContent=w[e.dataset.t]);document.querySelectorAll('[data-aria]').forEach(e=>e.setAttribute('aria-label',w[e.dataset.aria]));$('hide').textContent=w.hide2;$('lang').textContent=w.code;$('msg').textContent=w.nogl;$('vol').setAttribute('aria-label',w.vol);
+function words(){const w=T[S.lang||'en'],L=LI[S.lang||'en'];document.documentElement.lang={zh:'zh-CN',en:'en',ms:'ms'}[S.lang||'en'];document.querySelectorAll('[data-t]').forEach(e=>e.textContent=w[e.dataset.t]);document.querySelectorAll('[data-aria]').forEach(e=>e.setAttribute('aria-label',w[e.dataset.aria]));$('hide').firstChild.textContent=w.hide2;$('hide').setAttribute('aria-label',w.hide2);$('lang').textContent=w.code;$('msg').textContent=w.nogl;$('vol').setAttribute('aria-label',w.vol);
   const dt=new Intl.DateTimeFormat({zh:'zh-CN',en:'en-GB',ms:'ms-MY'}[S.lang||'en'],{day:'numeric',month:'long',timeZone:'UTC'}),mo=new Intl.DateTimeFormat({zh:'zh-CN',en:'en-GB',ms:'ms-MY'}[S.lang||'en'],{month:'long',timeZone:'UTC'}),ab=['约 ','about ','sekitar '][L];
   $('p4').innerHTML=EVENTS.map((e,i)=>`<button data-i="${i}"><b>${e.n[L]}</b><small>${!e.date?e.w[L]:e.only?mo.format(e.date):(e.near?ab:'')+dt.format(e.date)}</small></button>`).join('');
   $('p0').innerHTML=TUNES.map((t,i)=>`<button data-i="${i}"><b>${t.n[L]}</b><small>${t.c[L]}</small></button>`).join('');
