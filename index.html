@@ -71,7 +71,7 @@ header button{min-width:46px;padding:6px 8px;font-weight:700;display:grid;place-
 #stage{flex:1;position:relative;touch-action:pan-y;cursor:grab}
 #stage canvas{position:absolute;inset:0;width:100%!important;height:100%!important;display:block}
 #msg{position:absolute;inset:auto 16px 20px;text-align:center;font-weight:700}
-#show,#hide{position:absolute;right:16px;bottom:12px}#hide{background:color-mix(in srgb,var(--pan) 82%,transparent)}
+#show,#hide{position:absolute;right:16px;bottom:12px}#show,#hide{background:color-mix(in srgb,var(--pan) 16%,transparent);font-weight:700;color:var(--ink);--g:var(--pan);text-shadow:0 0 2px var(--g),0 0 4px var(--g),0 0 8px var(--g),0 0 14px var(--g)}html.pale #show,html.pale #hide{color:var(--pan);--g:#fff}/* pale: a snowy floor needs dark letters */
 </style>
 <canvas id="back" aria-hidden="true"></canvas>
 <header><h1 data-t="title">Vintage Music Box</h1><button id="lang" data-aria="language">EN</button><button id="aa" data-aria="size">Aa</button><button id="shareBtn" data-aria="share" aria-haspopup="dialog"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="2.6"/><circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="19" r="2.6"/><path d="M8.3 10.8l7.4-4.3M8.3 13.2l7.4 4.3"/></svg></button></header>
@@ -694,7 +694,7 @@ const nm=o=>o.n[LI[S.lang||'en']];
 let tab=4;
 function newTune(){const t=tune();$('tn').textContent=nm(t);$('tc').textContent=t.c[LI[S.lang||'en']];G?.tune(t);[...$('p0').children].forEach((b,i)=>b.setAttribute('aria-pressed',i===S.tune))}
 function press(id,k){[...$(id).children].forEach((b,i)=>b.setAttribute('aria-pressed',i===S[k]))}
-function skin(){const s=SCENES[S.scene],r=document.documentElement.style;for(const k of['pan','btn','ink','acc','on','head'])r.setProperty('--'+k,s[k]);document.querySelector('meta[name=theme-color]').content=s.pan;backdrop()}
+function skin(){const s=SCENES[S.scene],r=document.documentElement.style;for(const k of['pan','btn','ink','acc','on','head'])r.setProperty('--'+k,s[k]);document.documentElement.classList.toggle('pale',s.fx==='snow');document.querySelector('meta[name=theme-color]').content=s.pan;backdrop()}
 function words(){const w=T[S.lang||'en'],L=LI[S.lang||'en'];document.documentElement.lang={zh:'zh-CN',en:'en',ms:'ms'}[S.lang||'en'];document.querySelectorAll('[data-t]').forEach(e=>e.textContent=w[e.dataset.t]);document.querySelectorAll('[data-aria]').forEach(e=>e.setAttribute('aria-label',w[e.dataset.aria]));$('hide').textContent=w.hide2;$('lang').textContent=w.code;$('msg').textContent=w.nogl;$('vol').setAttribute('aria-label',w.vol);
   const dt=new Intl.DateTimeFormat({zh:'zh-CN',en:'en-GB',ms:'ms-MY'}[S.lang||'en'],{day:'numeric',month:'long',timeZone:'UTC'}),mo=new Intl.DateTimeFormat({zh:'zh-CN',en:'en-GB',ms:'ms-MY'}[S.lang||'en'],{month:'long',timeZone:'UTC'}),ab=['约 ','about ','sekitar '][L];
   $('p4').innerHTML=EVENTS.map((e,i)=>`<button data-i="${i}"><b>${e.n[L]}</b><small>${!e.date?e.w[L]:e.only?mo.format(e.date):(e.near?ab:'')+dt.format(e.date)}</small></button>`).join('');
