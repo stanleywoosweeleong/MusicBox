@@ -553,7 +553,7 @@ function build3D(){
   const brass=mat('#d9a545',.25,1),steel=mat('#d3d6da',.28,1),velvet=mat('#7d1430',.95),glass=new THREE.MeshStandardMaterial({color:'#fff',roughness:.05,metalness:0,transparent:true,opacity:.13});
   const mesh=(g,m,x=0,y=0,z=0,p=sc)=>{const o=new THREE.Mesh(g,m);o.position.set(x,y,z);o.castShadow=o.receiveShadow=true;p.add(o);return o};
   const box=(w,h,d,m,x,y,z,p)=>mesh(new THREE.BoxGeometry(w,h,d),m,x,y,z,p);
-  const canvas=(w,h,f)=>{const c=document.createElement('canvas');c.width=w;c.height=h;f(c.getContext('2d'),w,h);const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=8;return t};
+  const canvas=(w,h,f)=>{const c=document.createElement('canvas');c.width=w;c.height=h;f(c.getContext('2d',{willReadFrequently:true}),w,h);const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=8;return t};
   const grain=(c,w,h,W)=>{const R=rng(3);c.fillStyle=W.c[0];c.fillRect(0,0,w,h);for(let i=0;i<150;i++){const y=R()*h,a=3+R()*12;c.strokeStyle=W.c[1]+['22','44','66'][i%3];c.lineWidth=.6+R()*2.6;c.beginPath();for(let x=0;x<=w;x+=16)c.lineTo(x,y+Math.sin(x/w*5+y*.02)*a+Math.sin(x/w*11+i)*2);c.stroke()}};
   /* gilded marquetry on the front */
   const ornate=(c,w,h,W)=>{grain(c,w,h,W);const gold=W.id==='ivory'?'#b5852f':'#e8bd62';c.strokeStyle=gold;c.fillStyle=gold;c.lineCap='round';c.lineWidth=7;c.strokeRect(26,26,w-52,h-52);c.lineWidth=2.5;c.strokeRect(42,42,w-84,h-84);
@@ -969,14 +969,23 @@ function build3D(){
     pit.position.z=kit.pit[0];pit.scale.setScalar(kit.pit[1]);key.position.set(...kit.key.slice(0,3));key.scale.setScalar(kit.key[3]);tt.position.set(...kit.tt.slice(0,3));tt.scale.setScalar(kit.tt[3]);tableG.scale.set(kit.table,1,kit.table);inL.intensity=kit.light?kit.light[3]:0;if(kit.light)inL.position.set(...kit.light.slice(0,3));eggA=on?1:0;tt.visible=!kit.noDance;company();tickN=0;ready()};
   /* Before a new box is shown: prepare its shaders in the background and hand its painted textures over one at a time, so no single frame has to do it all. The last picture stays on screen meanwhile. */
   /* every kind of surface and shadow a dancer or part can need, drawn once as invisible specks behind the title cover */
-  const shade=new THREE.Group();sc.add(shade);shade.position.set(0,.5,0);shade.scale.setScalar(.0005);for(const side of[THREE.FrontSide,THREE.BackSide,THREE.DoubleSide])for(const map of[null,dot]){const m=()=>mat('#fff',.5,0,{side,map}),tinted=new THREE.InstancedMesh(ball,m(),1);tinted.setColorAt(0,C('#fff'));for(const o of[new THREE.Mesh(ball,m()),new THREE.InstancedMesh(ball,m(),1),tinted]){if(o.isInstancedMesh)o.setMatrixAt(0,new THREE.Matrix4());o.castShadow=o.receiveShadow=true;o.frustumCulled=false;shade.add(o)}}
+  const speck=new THREE.WebGLRenderTarget(8,8);speck.isXRRenderTarget=true;speck.texture.colorSpace=THREE.SRGBColorSpace; /* treated like the real screen, so the very same shaders get used */
+  const dim=new THREE.WebGLRenderTarget(8,8); /* and one that matches what the mirrors draw into */const shade=new THREE.Group();sc.add(shade);shade.position.set(0,.5,0);shade.scale.setScalar(.0005);for(const side of[THREE.FrontSide,THREE.BackSide,THREE.DoubleSide])for(const map of[null,dot]){const m=()=>mat('#fff',.5,0,{side,map}),tinted=new THREE.InstancedMesh(ball,m(),1);tinted.setColorAt(0,C('#fff'));for(const o of[new THREE.Mesh(ball,m()),new THREE.InstancedMesh(ball,m(),1),tinted]){if(o.isInstancedMesh)o.setMatrixAt(0,new THREE.Matrix4());o.castShadow=o.receiveShadow=true;o.frustumCulled=false;shade.add(o)}}
   const ready=()=>{const n=++turnNo,t0=performance.now(),todo=new Set();warm=1;const all=()=>{for(const m of[mirror,...kit.glass||[]]){ren.setRenderTarget(m.getRenderTarget());ren.compile(sc,cam)}ren.setRenderTarget(null);ren.compile(sc,cam)};all();
     B.traverse(o=>{for(const k of['map','emissiveMap'])if(o.material?.[k])todo.add(o.material[k])});const q=[...todo];
-    const step=()=>{if(n!==turnNo)return;if(q.length){ren.initTexture(q.pop());return setTimeout(step,8)}if(performance.now()-t0<2500&&!ren.info.programs.every(p=>p.isReady()))return setTimeout(step,25);warm=0};setTimeout(step,8)};
+    let parts=null,take=4;const show=on=>{for(const o of parts)o.layers.mask=on?1:2};
+    /* 1 wait for the shaders, 2 textures one by one, 3 the parts a few at a time into a tiny hidden picture. Each step stays short. */
+    const step=()=>{if(n!==turnNo){if(parts)show(1);return}
+      if(!parts&&performance.now()-t0<2500&&!ren.info.programs.every(p=>p.isReady()))return setTimeout(step,25);
+      if(q.length){ren.initTexture(q.pop());return setTimeout(step,4)}
+      if(!parts){parts=[];sc.traverse(o=>{if(o.isMesh||o.isPoints||o.isSprite)parts.push(o)});parts.at=0;parts.to=kit.lid||kit.glass?dim:speck}
+      if(parts.at<parts.length){const t=performance.now();show(0);for(let k=0;k<take&&parts.at<parts.length;k++){const o=parts[parts.at];if(k&&(o.parent===shade||!o.material.isMeshStandardMaterial))break;parts.at++;o.layers.mask=1;if(o.parent===shade)break}ren.shadowMap.needsUpdate=true;ren.setRenderTarget(parts.to);ren.render(sc,cam);ren.setRenderTarget(null);show(1);const d=performance.now()-t;take=d<9?Math.min(10,take*2):d>22?Math.max(1,take>>1):take;return setTimeout(step,4)}
+      if(parts.to===dim){parts.to=speck;parts.at=0;take=4;return setTimeout(step,4)}
+      if(shade.parent)sc.remove(shade);warm=0};setTimeout(step,8)};
   const moveKit=(dt,b)=>{kit.tick?.(b,dt);if(ringS){const n=ringS.n,pair=n===6;tt.updateWorldMatrix(true,false);ringS.put(tt,[...Array(n)].map((_,i)=>at4(1.14,i/n*TAU,-.028,pair?b*TAU/4+i:b*TAU/8,pair?.66:.7)))}};
   /* ---- API ---- */
   let yaw=-.3,tilt=.27,vy=-.3,vp=.27;
-  const size=()=>{const e=$('stage'),w=e.clientWidth||1,h=e.clientHeight||1;ren.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()};
+  let sized=0;const size=()=>{const e=$('stage'),w=e.clientWidth||1,h=e.clientHeight||1;sized=1;ren.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()};
   const dist=()=>{const t=Math.tan(cam.fov*PI/360),c=kit.cam;return Math.max(c[1]*(kit.classic?1:1.13)/t,c[2]/(t*cam.aspect))+c[3]};
   let slow=0,nf=0,sharp=Math.min(devicePixelRatio||1,2),keyA=0,last=0,vis=[0,0],vpins=null;
   const im=new THREE.Matrix4(),iq=new THREE.Quaternion(),is=V(1,1,1),X=V(1,0,0);
@@ -1000,12 +1009,12 @@ function build3D(){
       for(const q of tines)if(q.v>.01){q.v*=Math.exp(-dt*9);q.g.rotation.x=q.v*.22*Math.sin(t*70)}
       if(winding>0){winding=Math.max(0,winding-dt*1.4);keyA+=dt*9}else if(on)keyA-=dt*.25;key.rotation.x=keyA;
       if(!calm)air(dt,t);yaw+=(vy-yaw)*Math.min(1,dt*8);tilt+=(vp-tilt)*Math.min(1,dt*8);const d=dist(),Y=kit.cam[0]-(kit.classic?0:.14);cam.position.set(-Math.sin(yaw)*Math.cos(tilt)*d+.08,Y+Math.sin(tilt)*d,Math.cos(yaw)*Math.cos(tilt)*d);cam.lookAt(.08,Y,0);
-      if(warm)return;tickN++;if(tickN%2||tickN<9)ren.shadowMap.needsUpdate=true;ren.render(sc,cam);if(tickN>2&&shade.parent)sc.remove(shade)},
+      if(warm||!sized)return;tickN++;if(tickN%2||tickN<9)ren.shadowMap.needsUpdate=true;ren.render(sc,cam)},
     ready:()=>!warm&&tickN>2,
     turn(dx,dy){vy=clamp(vy+dx*.006,-1.0,1.0);vp=clamp(vp+dy*.004,.08,.75)},
     onKey(x,y){const r=ren.domElement.getBoundingClientRect(),q=new THREE.Raycaster();q.setFromCamera(new THREE.Vector2((x-r.left)/r.width*2-1,1-(y-r.top)/r.height*2),cam);hit.updateWorldMatrix(true,false);return q.intersectObject(hit).length>0}};
   for(const m of[table,wood,front,velvet,velvet2,enamel,enamel2,enamelIn])live.add(m);for(const o of[car,stays,tableG,tt,comb,drum,g2w,key])fuse(o);fuse(pitS);fuse(pit,new Set([pitS,drum,g2w,comb]));fuse(lid);
-  A.scene(SCENES[S.scene]);A.wood(WOOD[S.wood]);A.dance(DANCERS[S.dance].id);A.box(BOXES[S.box].id);A.tune(tune());size();return A}
+  A.scene(SCENES[S.scene]);A.wood(WOOD[S.wood]);A.dance(DANCERS[S.dance].id);A.box(BOXES[S.box].id);A.tune(tune());return A}
 
 /* ---------- controls ---------- */
 const APP_URL='https://stanleywoosweeleong.github.io/MusicBox/';
@@ -1014,17 +1023,17 @@ const nm=o=>o.n[LI[S.lang||'en']];
 let tab=4;
 function newTune(){const t=tune();$('tn').textContent=nm(t);$('tc').textContent=t.c[LI[S.lang||'en']];G?.tune(t);[...$('p0').children].forEach((b,i)=>b.setAttribute('aria-pressed',i===S.tune))}
 function press(id,k){[...$(id).children].forEach((b,i)=>b.setAttribute('aria-pressed',i===S[k]))}
-function skin(){const s=SCENES[S.scene],r=document.documentElement.style;for(const k of['pan','btn','ink','acc','on','head'])r.setProperty('--'+k,s[k]);document.documentElement.classList.toggle('pale',s.fx==='snow');document.querySelector('meta[name=theme-color]').content=s.pan;backdrop()}
+function skin(later){const s=SCENES[S.scene],r=document.documentElement.style;for(const k of['pan','btn','ink','acc','on','head'])r.setProperty('--'+k,s[k]);document.documentElement.classList.toggle('pale',s.fx==='snow');document.querySelector('meta[name=theme-color]').content=s.pan;if(!later)backdrop()} /* at the start the observer below paints it, once the page has its size */
 function words(){const w=T[S.lang||'en'],L=LI[S.lang||'en'];document.documentElement.lang={zh:'zh-CN',en:'en',ms:'ms'}[S.lang||'en'];document.querySelectorAll('[data-t]').forEach(e=>e.textContent=w[e.dataset.t]);document.querySelectorAll('[data-aria]').forEach(e=>e.setAttribute('aria-label',w[e.dataset.aria]));$('hide').firstChild.textContent=w.hide2;$('hide').setAttribute('aria-label',w.hide2);$('lang').textContent=w.code;$('msg').textContent=w.nogl;$('vol').setAttribute('aria-label',w.vol);
   const dt=new Intl.DateTimeFormat({zh:'zh-CN',en:'en-GB',ms:'ms-MY'}[S.lang||'en'],{day:'numeric',month:'long',timeZone:'UTC'}),mo=new Intl.DateTimeFormat({zh:'zh-CN',en:'en-GB',ms:'ms-MY'}[S.lang||'en'],{month:'long',timeZone:'UTC'}),ab=['约 ','about ','sekitar '][L];
   $('p4').innerHTML=EVENTS.map((e,i)=>`<button data-i="${i}"><b>${e.n[L]}</b><small>${!e.date?e.w[L]:e.only?mo.format(e.date):(e.near?ab:'')+dt.format(e.date)}</small></button>`).join('');
   $('p0').innerHTML=TUNES.map((t,i)=>`<button data-i="${i}"><b>${t.n[L]}</b><small>${t.c[L]}</small></button>`).join('');
   $('p1').innerHTML=DANCERS.map((t,i)=>`<button data-i="${i}"><b>${t.n[L]}</b><small>${t.two?w.two:w.one}</small></button>`).join('');
   $('p2').innerHTML=SCENES.map((t,i)=>`<button class="pic" data-i="${i}"><canvas width="260" height="130"></canvas>${t.n[L]}</button>`).join('');
-  [...$('p2').children].forEach((b,i)=>{b.firstChild.getContext('2d').drawImage(thumb(i),0,0)});
+  const pics=[...$('p2').children],one=()=>{const b=pics.shift();if(!b||!b.isConnected)return;b.firstChild.getContext('2d').drawImage(thumb(+b.dataset.i),0,0);setTimeout(one,thumbs.length<SCENES.length?30:0)};setTimeout(one,thumbs.length<SCENES.length?900:0);
   for(const[id,a]of[['box',BOXES],['wood',WOOD],['speed',SPEED],['len',LEN],['order',ORDER]]){$(id).innerHTML=a.map((t,i)=>`<button data-i="${i}">${t.n[L]}</button>`).join('');press(id,id)}
   press('p1','dance');press('p2','scene');press('p4','ev');newTune();playIcon()}
-function showTab(i){tab=i;document.querySelectorAll('[role=tab]').forEach(b=>b.setAttribute('aria-selected',+b.dataset.p===i));for(let k=0;k<5;k++)$('p'+k).hidden=k!==i;const a=$('p'+i).querySelector('[aria-pressed=true]');if(i!==3&&a)$('p'+i).scrollLeft=a.offsetLeft-$('p'+i).offsetLeft-40}
+function showTab(i){tab=i;document.querySelectorAll('[role=tab]').forEach(b=>b.setAttribute('aria-selected',+b.dataset.p===i));for(let k=0;k<5;k++)$('p'+k).hidden=k!==i;if(i!==3)requestAnimationFrame(()=>setTimeout(()=>{const p=$('p'+i),a=p.querySelector('[aria-pressed=true]');if(a)p.scrollLeft=a.offsetLeft-p.offsetLeft-40}))}
 const grp=(id,f)=>$(id).addEventListener('click',e=>{const b=e.target.closest('button');if(b)f(+b.dataset.i)});
 grp('p4',i=>{const e=EVENTS[i];S.ev=i;S.scene=e.sc;S.dance=e.d;S.box=e.b;press('box','box');press('p4','ev');press('p1','dance');press('p2','scene');G?.scene(SCENES[S.scene]);G?.dance(DANCERS[S.dance].id);G?.box(BOXES[S.box].id);skin();choose(e.t[0]);if(!on)start()});
 grp('p0',i=>{S.ev=-1;press('p4','ev');choose(i);if(!on)start()});
@@ -1064,8 +1073,8 @@ if('serviceWorker'in navigator&&/(^|\.)github\.io$|^localhost$/.test(location.ho
   addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').then(ask).catch(()=>{}));
   document.addEventListener('visibilitychange',()=>{if(!document.hidden)ask()})}
 document.documentElement.classList.toggle('big',!!S.big);if(!S.lang&&T[window.PICKED]){S.lang=window.PICKED;save()}
-words();showTab(4);skin();
-let bt;const ro=new ResizeObserver(()=>{G?.size();clearTimeout(bt);bt=setTimeout(backdrop,120)});ro.observe(st);
+words();showTab(4);skin(1);
+let bt;const ro=new ResizeObserver(()=>{G?.size();clearTimeout(bt);bt=setTimeout(backdrop,bt?120:0)});ro.observe(st);
 const loop=ms=>{G?.frame(ms);$('spring').style.transform='scaleX('+(LEN[S.len].v?spring/full():spring>0?1:0)+')';requestAnimationFrame(loop)};requestAnimationFrame(loop);
 /* the cover leaves when the first picture is ready */
 const lift=()=>{if(G&&!G.ready())return setTimeout(lift,40);requestAnimationFrame(()=>requestAnimationFrame(()=>{if(S.lang)$('pick').hidden=true}))};lift();
