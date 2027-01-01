@@ -19,11 +19,11 @@ var SHELL = [
   "./fonts/xiaowei-titles.woff2",
   "./fonts/alegreya-sans-latin-500-normal.woff2",
   "./fonts/alegreya-sans-latin-700-normal.woff2",
-  "./icons/music-box-icon-192.png",
-  "./icons/music-box-icon-512.png",
-  "./icons/music-box-icon-maskable-512.png",
-  "./icons/music-box-apple-touch-icon.png",
-  "./icons/music-box-favicon-64.png"
+  "./icons/music-box-dancer-icon-192.png",
+  "./icons/music-box-dancer-icon-512.png",
+  "./icons/music-box-dancer-icon-maskable-512.png",
+  "./icons/music-box-dancer-apple-touch-icon.png",
+  "./icons/music-box-dancer-favicon-64.png"
 ];
 
 function sameBytes(a, b){
