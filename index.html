@@ -122,14 +122,15 @@ body{display:grid;grid-template:auto minmax(0,1fr)/minmax(0,1fr) auto}#stage{gri
 <button role="tab" data-p="4" data-t="t4">Festivals</button><button role="tab" data-p="0" data-t="t0">Tunes</button><button role="tab" data-p="1" data-t="t1">Dancers</button><button role="tab" data-p="2" data-t="t2">Scene</button><button role="tab" data-p="3" data-t="t3">Box</button>
 </div>
 <h2 class="dh" data-t="t4"></h2><div class="row" id="p4"></div>
-<h2 class="dh" data-t="t0"></h2><div class="row" id="p0"></div><h2 class="dh" data-t="t1"></h2><div class="row" id="p1" hidden></div><h2 class="dh" data-t="t2"></h2><div class="row" id="p2" hidden></div>
 <h2 class="dh" data-t="t3"></h2><div class="row" id="p3" hidden>
+<fieldset><legend data-t="design">Design</legend><div id="box"></div></fieldset>
 <fieldset><legend data-t="vol">Volume</legend><input type="range" id="vol" min="0" max="100" value="75" aria-label="Volume"></fieldset>
 <fieldset><legend data-t="wood">Wood</legend><div id="wood"></div></fieldset>
 <fieldset><legend data-t="speed">Speed</legend><div id="speed"></div></fieldset>
 <fieldset><legend data-t="len">One winding plays</legend><div id="len"></div></fieldset>
 <fieldset><legend data-t="order">After each tune</legend><div id="order"></div></fieldset>
 </div>
+<h2 class="dh" data-t="t0"></h2><div class="row" id="p0"></div><h2 class="dh" data-t="t1"></h2><div class="row" id="p1" hidden></div><h2 class="dh" data-t="t2"></h2><div class="row" id="p2" hidden></div>
 <p class="wb-row foot"><span data-t="moreApps"></span> <a class="wb-link" href="https://woobrothers.my/" translate="no" target="_blank" rel="noopener">Woo Brothers · woobrothers.my</a></p>
 </section>
 
@@ -142,9 +143,9 @@ body{display:grid;grid-template:auto minmax(0,1fr)/minmax(0,1fr) auto}#stage{gri
 const $=i=>document.getElementById(i),PI=Math.PI,TAU=PI*2,clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 /* ---------- words ---------- */
 const T={
-zh:{code:'中文',title:'旧时光八音盒',wind:'上发条',t4:'节日',t0:'乐曲',t1:'舞者',t2:'背景',t3:'音乐盒',hide:'隐藏',show:'显示控制',vol:'音量',wood:'木材',speed:'速度',len:'上一次发条可播放',order:'一曲结束后',one:'单人',two:'双人',nogl:'此设备无法显示立体画面，音乐仍可播放。',play:'播放',pause:'暂停',hide2:'隐藏控制',language:'语言',size:'字体大小',close:'关闭',share:'分享这个软件',scanHint:'用手机相机扫这个码，就能打开软件。',moreApps:'更多软件：',shareWa:'分享到 WhatsApp',copyLink:'复制链接',moreOptions:'其他分享方式',copied:'链接已复制。',copyFail:'复制不了，请长按上面的链接复制。',updateReady:'新版本已准备好。',refresh:'更新',shareMsg:'旧时光八音盒：上好发条，选舞者，听经典老曲，一年四季的节日都有。免费，离线也能用。'},
-en:{code:'EN',title:'Vintage Music Box',wind:'Wind up',t4:'Festivals',t0:'Tunes',t1:'Dancers',t2:'Scene',t3:'Box',hide:'Hide',show:'Show controls',vol:'Volume',wood:'Wood',speed:'Speed',len:'One winding plays',order:'After each tune',one:'One dancer',two:'Two dancers',nogl:'This device cannot show the 3D box. The music still plays.',play:'Play',pause:'Pause',hide2:'Hide controls',language:'Language',size:'Text size',close:'Close',share:'Share this app',scanHint:'Scan this code with a phone camera to open the app.',moreApps:'More apps:',shareWa:'Share on WhatsApp',copyLink:'Copy link',moreOptions:'More ways to share',copied:'Link copied.',copyFail:'Could not copy. Press and hold the link above to copy it.',updateReady:'A new version is ready.',refresh:'Update',shareMsg:'Vintage Music Box: wind the key, choose your dancers and listen to the old tunes. Free, and works offline.'},
-ms:{code:'BM',title:'Kotak Muzik Klasik',wind:'Putar kunci',t4:'Perayaan',t0:'Lagu',t1:'Penari',t2:'Latar',t3:'Kotak',hide:'Sorok',show:'Papar kawalan',vol:'Kelantangan',wood:'Kayu',speed:'Kelajuan',len:'Tempoh satu putaran kunci',order:'Selepas setiap lagu',one:'Seorang penari',two:'Dua penari',nogl:'Peranti ini tidak dapat memaparkan kotak 3D. Muzik masih boleh dimainkan.',play:'Main',pause:'Jeda',hide2:'Sorok kawalan',language:'Bahasa',size:'Saiz teks',close:'Tutup',share:'Kongsi aplikasi ini',scanHint:'Imbas kod ini dengan kamera telefon untuk membuka aplikasi.',moreApps:'Lagi aplikasi:',shareWa:'Kongsi di WhatsApp',copyLink:'Salin pautan',moreOptions:'Cara lain untuk berkongsi',copied:'Pautan disalin.',copyFail:'Tidak dapat menyalin. Tekan lama pautan di atas untuk menyalin.',updateReady:'Versi baharu sedia.',refresh:'Kemas kini',shareMsg:'Kotak Muzik Klasik: putar kunci, pilih penari dan dengar lagu-lagu lama. Percuma, dan boleh digunakan tanpa internet.'}};
+zh:{code:'中文',title:'旧时光八音盒',wind:'上发条',t4:'节日',design:'款式',t0:'乐曲',t1:'舞者',t2:'背景',t3:'音乐盒',hide:'隐藏',show:'显示控制',vol:'音量',wood:'木材',speed:'速度',len:'上一次发条可播放',order:'一曲结束后',one:'单人',two:'双人',nogl:'此设备无法显示立体画面，音乐仍可播放。',play:'播放',pause:'暂停',hide2:'隐藏控制',language:'语言',size:'字体大小',close:'关闭',share:'分享这个软件',scanHint:'用手机相机扫这个码，就能打开软件。',moreApps:'更多软件：',shareWa:'分享到 WhatsApp',copyLink:'复制链接',moreOptions:'其他分享方式',copied:'链接已复制。',copyFail:'复制不了，请长按上面的链接复制。',updateReady:'新版本已准备好。',refresh:'更新',shareMsg:'旧时光八音盒：上好发条，选舞者，听经典老曲，一年四季的节日都有。免费，离线也能用。'},
+en:{code:'EN',title:'Vintage Music Box',wind:'Wind up',t4:'Festivals',design:'Design',t0:'Tunes',t1:'Dancers',t2:'Scene',t3:'Box',hide:'Hide',show:'Show controls',vol:'Volume',wood:'Wood',speed:'Speed',len:'One winding plays',order:'After each tune',one:'One dancer',two:'Two dancers',nogl:'This device cannot show the 3D box. The music still plays.',play:'Play',pause:'Pause',hide2:'Hide controls',language:'Language',size:'Text size',close:'Close',share:'Share this app',scanHint:'Scan this code with a phone camera to open the app.',moreApps:'More apps:',shareWa:'Share on WhatsApp',copyLink:'Copy link',moreOptions:'More ways to share',copied:'Link copied.',copyFail:'Could not copy. Press and hold the link above to copy it.',updateReady:'A new version is ready.',refresh:'Update',shareMsg:'Vintage Music Box: wind the key, choose your dancers and listen to the old tunes. Free, and works offline.'},
+ms:{code:'BM',title:'Kotak Muzik Klasik',wind:'Putar kunci',t4:'Perayaan',design:'Reka bentuk',t0:'Lagu',t1:'Penari',t2:'Latar',t3:'Kotak',hide:'Sorok',show:'Papar kawalan',vol:'Kelantangan',wood:'Kayu',speed:'Kelajuan',len:'Tempoh satu putaran kunci',order:'Selepas setiap lagu',one:'Seorang penari',two:'Dua penari',nogl:'Peranti ini tidak dapat memaparkan kotak 3D. Muzik masih boleh dimainkan.',play:'Main',pause:'Jeda',hide2:'Sorok kawalan',language:'Bahasa',size:'Saiz teks',close:'Tutup',share:'Kongsi aplikasi ini',scanHint:'Imbas kod ini dengan kamera telefon untuk membuka aplikasi.',moreApps:'Lagi aplikasi:',shareWa:'Kongsi di WhatsApp',copyLink:'Salin pautan',moreOptions:'Cara lain untuk berkongsi',copied:'Pautan disalin.',copyFail:'Tidak dapat menyalin. Tekan lama pautan di atas untuk menyalin.',updateReady:'Versi baharu sedia.',refresh:'Kemas kini',shareMsg:'Kotak Muzik Klasik: putar kunci, pilih penari dan dengar lagu-lagu lama. Percuma, dan boleh digunakan tanpa internet.'}};
 const LI={zh:0,en:1,ms:2};
 /* ---------- tunes: note:length in units; every melody is out of copyright ---------- */
 const TUNES=[
@@ -276,6 +277,7 @@ const SCENES=[
 {id:'autumn',n:['枫叶秋林','Autumn maples','Hutan musim luruh'],pan:'#7a3412',btn:'#96491f',ink:'#fff3e0',acc:'#ffc64e',on:'#5c240a',head:'#5c240a',table:'#b08458',sky:'#ffecc8',gnd:'#8a5a30',key:'#fff0d0',rim:'#ffb25e',fx:'leaf'},
 {id:'xmas',n:['圣诞雪夜','Christmas Eve','Malam Krismas'],pan:'#17432f',btn:'#286047',ink:'#f6fbf4',acc:'#f4c65a',on:'#103222',head:'#fff6e0',table:'#eef3f8',sky:'#c8dcf4',gnd:'#3a5a5a',key:'#fff0dc',rim:'#9cc8ff',fx:'snow'}];
 const WOOD=[{id:'walnut',n:['胡桃木','Walnut','Walnut'],c:['#6b3c1f','#3f200e'],v:'#7d1430'},{id:'rose',n:['红木','Rosewood','Kayu mawar'],c:['#7a2a1c','#3f0f0b'],v:'#16384a'},{id:'ivory',n:['象牙白','Ivory','Putih gading'],c:['#efe2c8','#d9c3a0'],v:'#c26a7d'}];
+const BOXES=[{id:'classic',n:['经典木盒','Classic box','Kotak klasik']},{id:'stage',n:['大舞台','Grand stage','Pentas besar']},{id:'carousel',n:['旋转木马','Carousel','Karusel']},{id:'globe',n:['雪花水晶球','Snow globe','Bebola salji']},{id:'egg',n:['珠宝彩蛋','Jewelled egg','Telur permata']}];
 const SPEED=[{v:.8,n:['慢','Slow','Perlahan']},{v:1,n:['正常','Normal','Biasa']},{v:1.2,n:['轻快','Lively','Rancak']}];
 const LEN=[{v:180,n:['3 分钟','3 min','3 minit']},{v:900,n:['15 分钟','15 min','15 minit']},{v:0,n:['不停','Non-stop','Tanpa henti']}];
 const ORDER=[{v:0,n:['重复','Repeat it','Ulang']},{v:1,n:['下一曲','Next tune','Lagu seterusnya']}];
@@ -309,15 +311,17 @@ const EVENTS=(()=>{
   E(at(11,1),['金秋','Autumn leaves','Musim luruh'],'autumn','pas',['Scarborough','Londonderry','Dreaming'],only),
   E(at(12,25),['圣诞节','Christmas','Krismas'],'xmas','ballerina',['Silent','Jingle','Joy','O Come','Deck','We Wish']),
   ].sort((a,b)=>a.date-b.date);
+  /* the music box that goes with each festival; the rest use the classic one */
+  const bx={'New Year':1,'Chinese New Year':1,'Easter':4,'Mother’s Day':4,'Durian season':2,'National Day':1,'Deepavali':1,'Autumn leaves':1,'Christmas':3,'Birthday':2,'Valentine’s Day':3};
   const any={w:['任何一天','Any day','Bila-bila masa']};
-  L.push(E(null,['生日','Birthday','Hari jadi'],'ball','lady',['Happy'],any),E(null,['婚礼','Wedding','Perkahwinan'],'rose','wedding',['Bridal','Canon'],any));return L})();
+  L.push(E(null,['生日','Birthday','Hari jadi'],'ball','lady',['Happy'],any),E(null,['婚礼','Wedding','Perkahwinan'],'rose','wedding',['Bridal','Canon'],any));for(const e of L)e.b=bx[e.n[1]]||0;return L})();
 /* first launch opens on the festival of the moment: one within the next 12 days, else the latest one */
 function eventNow(){const d=new Date(),n=Date.UTC(d.getFullYear(),d.getMonth(),d.getDate());let k=0;EVENTS.forEach((e,i)=>{if(e.date&&e.date-n<=12*864e5)k=i});return k}
-const S={lang:'',big:0,tune:0,dance:0,scene:0,wood:0,speed:1,len:0,order:1,vol:75,ev:-1};
+const S={lang:'',big:0,tune:0,dance:0,scene:0,wood:0,speed:1,len:0,order:1,vol:75,ev:-1,box:0};
 try{const o=JSON.parse(localStorage.getItem('vintage-music-box')||'{}');for(const k in S)if(typeof o[k]===typeof S[k])S[k]=o[k]}catch{}
 let fresh=true;try{fresh=!localStorage.getItem('vintage-music-box')}catch{}
-if(S.ev>=EVENTS.length)S.ev=-1;if(fresh){S.ev=eventNow();const e=EVENTS[S.ev];S.scene=e.sc;S.dance=e.d;S.tune=e.t[0]}
-if(!T[S.lang])S.lang='';for(const[k,a]of[['tune',TUNES],['dance',DANCERS],['scene',SCENES],['wood',WOOD],['speed',SPEED],['len',LEN],['order',ORDER]])if(!a[S[k]])S[k]=0;
+if(S.ev>=EVENTS.length)S.ev=-1;if(fresh){S.ev=eventNow();const e=EVENTS[S.ev];S.scene=e.sc;S.dance=e.d;S.box=e.b;S.tune=e.t[0]}
+if(!T[S.lang])S.lang='';for(const[k,a]of[['tune',TUNES],['dance',DANCERS],['scene',SCENES],['box',BOXES],['wood',WOOD],['speed',SPEED],['len',LEN],['order',ORDER]])if(!a[S[k]])S[k]=0;
 const save=()=>{try{localStorage.setItem('vintage-music-box',JSON.stringify(S))}catch{}};
 const side=matchMedia('(min-width:1000px),(min-width:620px) and (max-height:520px)'); /* keep equal to the desktop view rule in the styles */
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -536,15 +540,17 @@ function build3D(){
     c.save();c.translate(w/2,h/2);for(let k=0;k<8;k++){c.rotate(PI/4);c.beginPath();c.ellipse(0,-27,11,22,0,0,TAU);c.fill()}c.fillStyle=W.v;c.beginPath();c.arc(0,0,13,0,TAU);c.fill();c.restore();
     for(const[x,y]of[[62,62],[w-62,62],[62,h-62],[w-62,h-62]]){c.fillStyle=gold;c.beginPath();c.arc(x,y,9,0,TAU);c.fill()}};
   const wood=mat('#fff',.34),front=mat('#fff',.3),lidIn=velvet;
+  const velvet2=mat('#7d1430',.9,0,{side:THREE.DoubleSide}),brass2=mat('#d9a545',.25,1,{side:THREE.DoubleSide}),enamel=mat('#fff',.2,.15),enamel2=mat('#fff',.2,.15),enamelIn=mat('#fff',.3,.1,{side:THREE.BackSide});
   /* table */
-  const table=mat('#eee',.55);mesh(new THREE.CylinderGeometry(2.75,2.6,.14,72),table,0,-.27,0);const edge=mesh(new THREE.TorusGeometry(2.72,.05,12,90),brass,0,-.22,0);edge.rotation.x=PI/2;
+  const tableG=new THREE.Group();sc.add(tableG);const table=mat('#eee',.55);mesh(new THREE.CylinderGeometry(2.75,2.6,.14,72),table,0,-.27,0,tableG);const edge=mesh(new THREE.TorusGeometry(2.72,.05,12,90),brass,0,-.22,0,tableG);edge.rotation.x=PI/2;
   /* carcase */
-  const B=new THREE.Group();sc.add(B);
-  box(3.16,.1,2.56,wood,0,-.02,0,B);box(3,.66,.1,front,0,.36,1.15,B);for(const s of[-1,1])box(.1,.92,2.4,wood,s*1.45,.49,0,B);box(2.8,.92,.1,wood,0,.49,-1.15,B);
-  box(2.8,.06,1.52,velvet,0,.87,-.4,B);box(2.8,.5,.05,velvet,0,.6,.36,B);box(2.8,.04,.8,brass,0,.3,.72,B);
-  const gl=box(2.8,.25,.025,glass,0,.815,1.15,B);gl.castShadow=false;box(2.8,.025,.05,brass,0,.95,1.15,B);
-  for(const x of[-1.38,1.38])for(const z of[-1.08,1.08]){mesh(new THREE.SphereGeometry(.1,20,14),brass,x,-.12,z,B)}
-  for(const x of[-1.47,1.47])for(const z of[-1.17,1.17])box(.1,.94,.1,brass,x,.49,z,B);
+  const B=new THREE.Group(),car=new THREE.Group(),pit=new THREE.Group(),pitS=new THREE.Group();sc.add(B);B.add(car,pit);pit.add(pitS); /* car: the classic case; pit: the glass front with the movement, used by every box; pitS: its own side walls */
+  box(3.16,.1,2.56,wood,0,-.02,0,car);box(3,.66,.1,front,0,.36,1.15,pit);for(const s of[-1,1])box(.1,.92,2.4,wood,s*1.45,.49,0,car);box(2.8,.92,.1,wood,0,.49,-1.15,car);
+  box(2.8,.06,1.52,velvet,0,.87,-.4,car);box(2.8,.5,.05,velvet,0,.6,.36,pit);box(2.8,.04,.8,brass,0,.3,.72,pit);
+  const gl=box(2.8,.25,.025,glass,0,.815,1.15,pit);gl.castShadow=false;box(2.8,.025,.05,brass,0,.95,1.15,pit);
+  for(const x of[-1.38,1.38])for(const z of[-1.08,1.08]){mesh(new THREE.SphereGeometry(.1,20,14),brass,x,-.12,z,car)}
+  for(const x of[-1.47,1.47])for(const z of[-1.17,1.17])box(.1,.94,.1,brass,x,.49,z,car);
+  for(const x of[-1.45,1.45]){box(.1,.92,1.1,wood,x,.49,.66,pitS);box(.1,.94,.1,brass,x*1.014,.49,1.17,pitS);mesh(new THREE.SphereGeometry(.1,20,14),brass,x*.95,-.12,1.05,pitS)}box(3.1,.1,1.0,wood,0,-.02,.72,pitS);
   /* lid with a real mirror */
   const lid=new THREE.Group();lid.position.set(0,.95,-1.2);lid.rotation.x=-.2;B.add(lid);
   const LH=2.25;box(3,LH,.07,wood,0,LH/2,-.1,lid);box(2.8,LH-.2,.03,lidIn,0,LH/2,-.05,lid);
@@ -556,16 +562,17 @@ function build3D(){
   const fr=mesh(new THREE.TorusGeometry(1,.05,14,90),brass,0,LH/2,-.01,lid);fr.scale.set(1,.94,1);
   for(let i=0;i<40;i++){const a=i/40*TAU;mesh(new THREE.SphereGeometry(.026,8,6),brass,Math.cos(a)*1.07,LH/2+Math.sin(a)*1.01,0,lid)}
   for(const x of[-1.18,1.18])for(const y of[.28,LH-.28]){const k=new THREE.Group();k.position.set(x,y,-.02);lid.add(k);for(let i=0;i<6;i++){const a=i/6*TAU,o=mesh(new THREE.SphereGeometry(.05,10,8),brass,Math.cos(a)*.062,Math.sin(a)*.062,0,k);o.scale.z=.4}mesh(new THREE.SphereGeometry(.035,10,8),steel,0,0,.01,k)}
-  for(const s of[-1,1]){const a=V(s*1.34,.93,-.45),b=V(s*1.34,1.75,-1.3),d=b.clone().sub(a),o=mesh(new THREE.CylinderGeometry(.012,.012,d.length(),8),brass,0,0,0,B);o.position.copy(a).addScaledVector(d,.5);o.quaternion.setFromUnitVectors(V(0,1,0),d.normalize())}
+  const stays=new THREE.Group();B.add(stays);
+  for(const s of[-1,1]){const a=V(s*1.34,.93,-.45),b=V(s*1.34,1.75,-1.3),d=b.clone().sub(a),o=mesh(new THREE.CylinderGeometry(.012,.012,d.length(),8),brass,0,0,0,stays);o.position.copy(a).addScaledVector(d,.5);o.quaternion.setFromUnitVectors(V(0,1,0),d.normalize())}
   /* movement: cylinder, comb, gears */
-  const drum=new THREE.Group();drum.position.set(-.1,.68,.62);B.add(drum);const dr=.17,DL=1.9;
+  const drum=new THREE.Group();drum.position.set(-.1,.68,.62);pit.add(drum);const dr=.17,DL=1.9;
   const cy=mesh(new THREE.CylinderGeometry(dr,dr,DL,40),mat('#e0b055',.32,1),0,0,0,drum);cy.rotation.z=PI/2;const ax=mesh(new THREE.CylinderGeometry(.03,.03,2.35,12),steel,0,0,0,drum);ax.rotation.z=PI/2;
   const pins=new THREE.InstancedMesh(new THREE.BoxGeometry(.014,.034,.014),steel,600);pins.count=0;drum.add(pins);
   const gear=(r,n,t,m)=>{const s=new THREE.Shape();for(let i=0;i<n*4;i++){const a=i/(n*4)*TAU,q=i%4<2?r:r*.86;s[i?'lineTo':'moveTo'](Math.cos(a)*q,Math.sin(a)*q)}s.closePath();for(let k=0;k<5;k++){const a=k/5*TAU,h=new THREE.Path();h.absarc(Math.cos(a)*r*.5,Math.sin(a)*r*.5,r*.17,0,TAU);s.holes.push(h)}const g=new THREE.ExtrudeGeometry(s,{depth:t,bevelEnabled:false});g.translate(0,0,-t/2);return new THREE.Mesh(g,m)};
   const g1=gear(.25,30,.03,brass);g1.rotation.y=PI/2;const g1w=new THREE.Group();g1w.add(g1);g1w.position.x=DL/2+.06;drum.add(g1w);
-  const g2w=new THREE.Group(),g2=gear(.13,15,.03,steel);g2.rotation.y=PI/2;g2w.add(g2);g2w.position.set(-.1+DL/2+.06,.62,.98);B.add(g2w);
-  for(const x of[-DL/2-.14,DL/2+.14])box(.05,.36,.22,brass,x-.1,.5,.62,B);
-  const comb=new THREE.Group();comb.position.set(-.1,.7,1.02);B.add(comb);box(DL,.05,.1,steel,0,-.01,.02,comb);box(DL,.34,.07,brass,0,-.2,.04,comb);for(const x of[-.7,0,.7]){const o=mesh(new THREE.CylinderGeometry(.03,.03,.03,16),brass,x,.03,.03,comb)}
+  const g2w=new THREE.Group(),g2=gear(.13,15,.03,steel);g2.rotation.y=PI/2;g2w.add(g2);g2w.position.set(-.1+DL/2+.06,.62,.98);pit.add(g2w);
+  for(const x of[-DL/2-.14,DL/2+.14])box(.05,.36,.22,brass,x-.1,.5,.62,pit);
+  const comb=new THREE.Group();comb.position.set(-.1,.7,1.02);pit.add(comb);box(DL,.05,.1,steel,0,-.01,.02,comb);box(DL,.34,.07,brass,0,-.2,.04,comb);for(const x of[-.7,0,.7]){const o=mesh(new THREE.CylinderGeometry(.03,.03,.03,16),brass,x,.03,.03,comb)}
   let tines=[];
   /* winding key */
   const key=new THREE.Group();key.position.set(1.5,.5,.1);B.add(key);const sh=mesh(new THREE.CylinderGeometry(.045,.045,.34,16),brass,.17,0,0,key);sh.rotation.z=PI/2;const col=mesh(new THREE.CylinderGeometry(.12,.12,.04,24),brass,.02,0,0,key);col.rotation.z=PI/2;
@@ -585,7 +592,7 @@ function build3D(){
   const gold=brass,skin=mat('#f9dcc9',.34);
   function person(o){
     const g=new THREE.Group(),P={g,o},man=o.man,add=(G,m,x,y,z)=>mesh(G,m,x,y,z,g);
-    const hip=man?.8:.79,shY=man?1.235:1.175,shX=man?.155:.118,hd=man?1.475:1.405,top=mat(o.top,.36),bot=mat(o.bottom||o.top,.36,0,{side:THREE.DoubleSide}),hair=mat(o.hair||'#3a2118',.4);
+    const hip=man?.8:.79,shY=man?1.235:1.175,shX=man?.155:.118,hd=man?1.475:1.405,top=mat(o.top,.36),bot=mat(o.bottom||o.top,.36,0,{side:THREE.DoubleSide}),hair=mat(o.hair||'#3a2118',.4);if(!man&&!o.veil){top.userData.dress=1;bot.userData.dress=o.skirt==='tutu'?1.45:1}
     const up=new THREE.Group();g.add(up);P.up=up;const A=(G,m,x,y,z)=>mesh(G,m,x,y,z,up);
     const torso=A(lathe(man?o.tails||o.ballet?[[.09,.72],[.112,.78],[.108,.9],[.128,1.05],[.152,1.17],[.13,1.245],[.055,1.285],[.04,1.3]]:[[.09,.655],[.126,.665],[.12,.75],[.108,.88],[.128,1.05],[.152,1.17],[.13,1.245],[.055,1.285],[.04,1.3]]:[[.1,.77],[.092,.83],[.068,.93],[.083,1.01],[.107,1.08],[.1,1.13]]),top,0,0,0);torso.scale.z=man?.74:.8;
     if(!man){const b=A(lathe([[.1,1.12],[.108,1.15],[.095,1.195],[.045,1.225],[.034,1.25]]),skin,0,0,0);b.scale.z=.68;if(o.high){b.material=top}}
@@ -666,29 +673,117 @@ function build3D(){
       if(fp[k+1]<-.2)fp[k+1]=4.9;if(fp[k+1]>5)fp[k+1]=-.1;
       if(Math.abs(fp[k])<1.75&&Math.abs(fp[k+2]+.2)<1.9&&fp[k+1]<3.2&&fp[k+2]>-1.9)fp[k+2]=-2-s;}
     fg.attributes.position.needsUpdate=true}
+  /* ================= the other music boxes =================
+     Each is built the first time it is chosen. All of them play on the same cylinder and comb, which sit in a glass pit in front. */
+  const arc=(r,h,a,b,seg,fold=0,n=0,low=()=>0)=>{const G=new THREE.BufferGeometry(),p=[],u=[],ix=[];for(let i=0;i<=seg;i++)for(let j=0;j<=10;j++){const t=i/seg,v=j/10,q=a+(b-a)*t,rr=r+fold*Math.sin(t*n*TAU)*(1-.35*v),y0=low(t);p.push(Math.sin(q)*rr,y0+(h-y0)*v,Math.cos(q)*rr);u.push(t,v);if(i<seg&&j<10){const k=i*11+j;ix.push(k,k+11,k+1,k+1,k+11,k+12)}}G.setAttribute('position',new THREE.Float32BufferAttribute(p,3));G.setAttribute('uv',new THREE.Float32BufferAttribute(u,2));G.setIndex(ix);G.computeVertexNormals();return G};
+  const turn=(pts,m,p,seg=72)=>mesh(new THREE.LatheGeometry(pts.map(q=>new THREE.Vector2(q[0],q[1])),seg),m,0,0,0,p);
+  const ringT=(r,t,y,m,p,a=TAU)=>{const o=mesh(new THREE.TorusGeometry(r,t,10,90,a),m,0,y,0,p);o.rotation.x=PI/2;return o};
+  const lampM=new THREE.MeshStandardMaterial({color:'#fff3c8',emissive:'#ffc862',emissiveIntensity:1.5,roughness:.3}),ivory=mat('#fbf1de',.4),two=(c,r=.5)=>mat(c,r,0,{side:THREE.DoubleSide});
+  const around=(n,r,f,a0=0,a1=TAU)=>{for(let i=0;i<n;i++){const a=a0+(a1-a0)*(a1-a0<TAU?i/(n-1):i/n);f(Math.sin(a)*r,Math.cos(a)*r,a,i)}};
+  /* one posed figure shown many times over: every part becomes one instanced mesh */
+  const mA=new THREE.Matrix4(),mB=new THREE.Matrix4(),mR=new THREE.Matrix4();
+  const DRESS=['#e0486e','#f0a63c','#4a9bd1','#8a62cc','#2f9e7a','#f07a4a','#d85cb0','#4cb8b0'];
+  const swarm=(src,parent,n,tint)=>{const parts=src.map(m=>{const k=tint&&m.material.userData.dress,x=k?m.material.clone():m.material,im=new THREE.InstancedMesh(m.geometry,x,n);if(k){x.color.set('#fff');for(let i=0;i<n;i++)im.setColorAt(i,C(DRESS[i%8]).lerp(C('#fff'),k-1))}im.castShadow=im.receiveShadow=true;im.frustumCulled=false;parent.add(im);return{m,im,own:k}});
+    return{put(root,mats){root.updateWorldMatrix(true,true);mR.copy(root.matrixWorld).invert();for(const{m,im}of parts){im.visible=m.visible;if(!m.visible)continue;mA.multiplyMatrices(mR,m.matrixWorld);for(let i=0;i<n;i++)im.setMatrixAt(i,mB.multiplyMatrices(mats[i],mA));im.instanceMatrix.needsUpdate=true}},
+      free(){for(const{im,own}of parts){parent.remove(im);im.dispose();if(own)im.material.dispose()}}}};
+  const at4=(r,a,y,spin,s)=>new THREE.Matrix4().makeRotationY(a).multiply(new THREE.Matrix4().makeTranslation(0,y,r)).multiply(new THREE.Matrix4().makeRotationY(spin)).multiply(new THREE.Matrix4().makeScale(s,s,s));
+  const floorT=(a,b,g)=>canvas(1024,1024,(c,w)=>{c.fillStyle=a;c.fillRect(0,0,w,w);c.translate(w/2,w/2);for(let i=0;i<16;i++){c.rotate(TAU/16);c.fillStyle=i%2?b:a;c.beginPath();c.moveTo(0,0);c.arc(0,0,w*.47,-TAU/32,TAU/32);c.fill()}for(const r of[.47,.44,.27]){c.strokeStyle=g;c.lineWidth=7;c.beginPath();c.arc(0,0,w*r,0,TAU);c.stroke()}for(let i=0;i<16;i++){c.rotate(TAU/16);star(c,g,0,-w*.355,26)}});
+  const stageFloor=(r,t,p,y)=>{const d=mesh(new THREE.CircleGeometry(r,80),mat('#fff',.24,0,{map:t}),0,y,0,p);d.rotation.x=-PI/2;d.castShadow=false;return d};
+  let kit=null,ringS=null,eggA=0;const kits={},still=(o)=>o;
+  const KIT={
+  stage(){ /* a concert shell with a revolving stage and a company of dancers */
+    const g=new THREE.Group(),R=1.95;
+    turn([[0,-.2],[R+.12,-.2],[R+.12,-.1],[R+.02,-.06],[R,.5],[R+.08,.54],[R+.08,.62],[0,.62]],wood,g,96);ringT(R+.13,.022,-.1,brass,g);ringT(R+.09,.028,.58,brass,g);
+    around(22,R+.02,(x,z,a)=>{const o=mesh(new THREE.TorusGeometry(.13,.012,8,28),brass,x,.24,z,g);o.rotation.y=a;const b=mesh(ball,brass,x,.24,z,g);b.scale.set(.05,.05,.02);b.rotation.y=a},1.0,TAU-1.0);
+    around(15,R-.06,(x,z)=>{const b=mesh(ball,lampM,x,.66,z,g);b.scale.setScalar(.042);b.castShadow=false;const k=mesh(ball,brass,x*1.03,.645,z*1.03,g);k.scale.set(.06,.06,.06)},-1.25,1.25);
+    /* painted night sky, curtains, swags */
+    const sky=canvas(1240,640,(c,w,h)=>{c.fillStyle=grad(c,0,0,0,h,'#14225e','#3d4f9c','#c88fb0','#f6cf9a');c.fillRect(0,0,w,h);const q=rng(9);for(let i=0;i<260;i++)disc(c,'#fffc',q()*w,q()*h*.6,.8+q()*2);glow(c,w*.5,h*.34,230,'#fff3c8cc','#fff3c800');disc(c,'#fff6d8',w*.5,h*.34,72);for(let i=0;i<9;i++)star(c,'#ffe08a',w*(.12+i*.095),h*(.1+.13*(i%3)),11+5*(i%2));for(let i=0;i<40;i++)disc(c,'#ffffff44',q()*w,h*(.7+q()*.14),40+q()*40,12);ridge(c,'#5f5a9a',w,h,h*.86,h*.1,190,2);ridge(c,'#35366e',w,h,h*.95,h*.07,110,5)});
+    const wall=mesh(arc(R-.12,2.5,PI*.58,PI*1.42,60),mat('#fff',.85,0,{map:sky,side:THREE.DoubleSide}),0,.62,0,g);wall.geometry.attributes.uv.array.forEach((v,i,a)=>{if(i%2===0)a[i]=1-v});wall.castShadow=false;const back=mesh(arc(R-.08,2.5,PI*.56,PI*1.44,60),wood,0,.62,0,g);
+    for(const s of[-1,1]){const a=PI-s*PI*.44,b=PI-s*PI*.27,lo=Math.min(a,b),hi=Math.max(a,b);mesh(arc(R-.2,2.5,lo,hi,90,.045,7),velvet2,0,.62,0,g);const tie=mesh(arc(R-.15,.1,lo,hi,40,.045,7),brass2,0,1.35,0,g)}
+    mesh(arc(R-.22,2.5,PI*.56,PI*1.44,140,.03,16,t=>2.5-.3-.16*Math.abs(Math.sin(t*PI*6))),velvet2,0,.62,0,g);
+    /* ribbed shell roof, open to the front */
+    const rib=canvas(1024,256,(c,w,h)=>{c.fillStyle='#fbefd6';c.fillRect(0,0,w,h);for(let i=0;i<18;i++){const x=i*w/18;c.fillStyle=grad(c,x,0,x+w/18,0,'#e2bd7c','#fff6e2','#fff6e2','#d9ac62');c.fillRect(x,0,w/18,h);c.fillStyle='#c98a2e';c.fillRect(x-3,0,6,h)}});
+    const dome=(r,m)=>{const o=mesh(new THREE.SphereGeometry(r,72,20,PI*.06,PI*.88,0,PI/2),m,0,3.12,0,g);o.rotation.y=PI;o.scale.y=.52;return o};dome(R-.1,mat('#fff',.5,0,{map:rib,side:THREE.BackSide}));dome(R-.03,wood);
+    const ed=mesh(new THREE.TorusGeometry(R-.07,.055,12,80,PI),brass,0,3.12,-.32,g);ed.scale.set(.985,.52,1);ringT(R-.08,.04,3.12,brass,g,PI*.88).rotation.set(PI/2,0,PI*1.06);
+    for(const s of[-1,1]){const x=s*(R-.1),z=-.36;mesh(new THREE.CylinderGeometry(.085,.1,2.42,20),ivory,x,1.86,z,g);for(const y of[.7,3.06]){const b=mesh(new THREE.CylinderGeometry(.14,.14,.12,24),brass,x,y,z,g)}const u=mesh(ball,brass,x,3.24,z,g);u.scale.setScalar(.1)}
+    const crown=new THREE.Group();crown.position.set(0,4.12,-.32);g.add(crown);const st=new THREE.Shape();for(let i=0;i<10;i++){const a=i/10*TAU+PI/2,q=i%2?.09:.21;st[i?'lineTo':'moveTo'](Math.cos(a)*q,Math.sin(a)*q)}mesh(new THREE.ExtrudeGeometry(st,{depth:.05,bevelEnabled:true,bevelSize:.012,bevelThickness:.012,bevelSegments:2}),brass,0,.17,-.02,crown);mesh(ball,brass,0,-.01,0,crown).scale.setScalar(.09);
+    const ring=new THREE.Group();ring.position.y=.66;g.add(ring);turn([[1.72,-.03],[1.72,.02],[1.66,.035],[0,.035]],brass,ring);stageFloor(1.66,floorT('#fdf4e3','#f3d9c4','#d09a3e'),ring,.042);
+    turn([[.66,.69],[.66,.8],[.62,.83],[0,.83]],brass,g);
+    return{g,ring,pit:[1.65,.8],key:[R,.24,.25,.85],tt:[0,.79,0,.84],cam:[2.02,2.42,2.5,1.5],table:1.16,group:1,light:[0,2.8,.9,5],tick(b){ring.rotation.y=-b*TAU/10}}},
+  carousel(){ /* horses under a striped canopy, the dancers on its roof */
+    const g=new THREE.Group(),spin=new THREE.Group();g.add(spin);
+    turn([[0,-.2],[1.46,-.2],[1.46,-.1],[1.38,-.06],[1.36,.28],[1.42,.32],[1.42,.38],[0,.38]],wood,g,90);ringT(1.47,.02,-.1,brass,g);ringT(1.43,.025,.35,brass,g);around(26,1.39,(x,z,a,i)=>{const o=mesh(ball,i%2?lampM:brass,x,.11,z,g);o.scale.setScalar(.04)},1,TAU-1);
+    stageFloor(1.38,floorT('#fff3df','#f2c9b0','#c98a2e'),spin,.392);
+    const W='#fff6e6',stripe=canvas(1536,64,(c,w,h)=>{for(let i=0;i<24;i++){c.fillStyle=i%2?W:'#d8324a';c.fillRect(i*w/24,0,w/24+1,h);c.fillStyle='#0001';c.fillRect(i*w/24,0,5,h)}});
+    const roof=turn([[1.56,1.98],[1.2,2.14],[.9,2.3],[.7,2.46],[.62,2.5]],mat('#fff',.45,0,{map:stripe,side:THREE.DoubleSide}),spin,96);ringT(1.56,.035,1.98,brass,spin);turn([[0,2.46],[.66,2.46],[.68,2.5],[.66,2.56],[0,2.56]],brass,g);
+    const drop=mesh(arc(1.55,0,0,TAU,240,0,0,t=>-.1-.13*Math.abs(Math.sin(t*PI*24))),mat('#fff',.5,0,{map:stripe,side:THREE.DoubleSide}),0,1.98,0,spin);around(24,1.58,(x,z)=>{const o=mesh(ball,lampM,x,1.98,z,spin);o.scale.setScalar(.034);o.castShadow=false},TAU/48,TAU+TAU/48);
+    turn([[.26,.39],[.26,.5],[.2,.55],[.2,1.8],[.3,1.95],[.5,2.0]],ivory,spin,40);around(8,.205,(x,z,a)=>{const o=box(.1,1.0,.01,mat('#dfe8ee',.08,1),x,1.16,z,spin);o.rotation.y=a});for(const y of[.58,1.74])ringT(.22,.022,y,brass,spin);
+    /* one horse, galloping */
+    const H=new THREE.Group(),hx=(G,m,x,y,z,a,b,c)=>{const o=mesh(G,m,x,y,z,H);o.scale.set(a,b,c);return o},coat=mat('#fff',.3);coat.userData.dress=1.72;const sad=mat('#fff',.4);sad.userData.dress=1;const mane=mat('#f3cf86',.4);
+    const limb=(a,b,r,m)=>{const o=mesh(limbG,m,0,0,0,H);setLimb(o,V(...a),V(...b),r);return o};
+    hx(ball,coat,0,0,0,.095,.105,.2);hx(ball,coat,0,.02,.13,.088,.105,.1);hx(ball,coat,0,.015,-.13,.095,.11,.11);limb([0,.05,.17],[0,.25,.29],.068,coat);limb([0,.255,.27],[0,.175,.41],.05,coat);hx(ball,coat,0,.172,.405,.032,.034,.04);
+    for(const s of[-1,1]){limb([s*.022,.27,.265],[s*.03,.335,.255],.014,coat);hx(ball,mat('#2a1a14',.2),s*.04,.235,.325,.009,.011,.011);limb([s*.055,-.04,.16],[s*.055,-.1,.31],.034,coat);limb([s*.055,-.1,.31],[s*.055,-.24,.25],.025,coat);limb([s*.055,-.04,-.16],[s*.055,-.16,-.24],.04,coat);limb([s*.055,-.16,-.24],[s*.055,-.24,-.37],.026,coat);hx(ball,brass,s*.055,-.255,.245,.026,.018,.03);hx(ball,brass,s*.055,-.25,-.385,.026,.018,.03)}
+    for(let i=0;i<6;i++)hx(ball,mane,0,.1+i*.035,.15+i*.018,.022,.036,.034);hx(ball,mane,0,.3,.285,.02,.03,.03);limb([0,.06,-.22],[0,-.05,-.36],.04,mane);limb([0,-.05,-.36],[0,-.2,-.38],.03,mane);
+    hx(ball,sad,0,.07,-.005,.1,.055,.085);hx(ball,brass,0,.115,-.07,.06,.03,.02);const gt=mesh(new THREE.TorusGeometry(.1,.01,8,30),brass,0,0,.02,H);gt.scale.set(1,1.1,1);hx(ball,sad,0,.06,.19,.075,.03,.03);
+    const src=[];H.traverse(o=>{if(o.isMesh)src.push(o)});const herd=swarm(src,spin,6,1),pole=new THREE.InstancedMesh(new THREE.CylinderGeometry(.018,.018,1.6,10),brass,6);around(6,.98,(x,z,a,i)=>pole.setMatrixAt(i,new THREE.Matrix4().makeTranslation(x,1.19,z)));pole.castShadow=true;spin.add(pole);
+    return{g,pit:[1.14,.74],key:[1.38,.1,.3,.75],tt:[0,2.53,0,.66],cam:[1.86,2.24,2.05,.9],table:1,light:[0,1.75,.95,2.5],tick(b){spin.rotation.y=-b*TAU/9;herd.put(H,[...Array(6)].map((_,i)=>at4(.98,i/6*TAU,1.05+.13*Math.sin(b*TAU/2+i*TAU/3),PI/2,1.42)))}}},
+  globe(){ /* glass globe on the wooden box */
+    const g=new THREE.Group(),r=1.16,cy=1.93,z0=-.38;g.position.z=z0;
+    turn([[.74,.88],[.84,.9],[.86,.97],[.76,1.03],[.72,1.1]],brass,g);ringT(.85,.022,.935,steel,g);around(20,.85,(x,z,a,i)=>{const o=mesh(ball,i%2?brass:mat('#c8324a',.15),x,.97,z,g);o.scale.setScalar(.034)});
+    turn([[.78,1.06],[.72,1.085],[.55,1.1],[0,1.1]],mat('#f4f9ff',.9),g);
+    around(7,.66,(x,z,a,i)=>{const h=.34+.12*(i%3);for(let k=0;k<3;k++){const c=mesh(new THREE.ConeGeometry(h*(.33-.075*k),h*.48,14),mat(k%2?'#2f6a4a':'#26593e',.7),x,1.1+h*(.28+.25*k),z,g);const s=mesh(new THREE.ConeGeometry(h*(.2-.045*k),h*.2,14),mat('#fff',.8),x,1.1+h*(.43+.25*k),z,g)}},PI*.55,PI*1.45);
+    const glassM=side=>new THREE.ShaderMaterial({transparent:true,depthWrite:false,side,vertexShader:'varying vec3 n,v;void main(){vec4 p=modelViewMatrix*vec4(position,1.);n=normalize(normalMatrix*normal);v=normalize(-p.xyz);gl_Position=projectionMatrix*p;}',fragmentShader:'varying vec3 n,v;void main(){vec3 m=normalize(n);float f=pow(1.-abs(dot(m,v)),2.6);vec3 h=normalize(v+vec3(-.55,.75,.6));float s=pow(max(dot(m,h),0.),90.);vec3 k=normalize(v+vec3(.8,.35,.3));float q=pow(max(dot(m,k),0.),40.)*.35;gl_FragColor=vec4(vec3(.86,.95,1.)+s,clamp(f*.62+s*.9+q+.035,0.,.95));}'});
+    for(const[s,o]of[[THREE.BackSide,2],[THREE.FrontSide,4]]){const b=new THREE.Mesh(new THREE.SphereGeometry(r,56,40),glassM(s));b.position.y=cy;b.renderOrder=o;g.add(b)}
+    const n=190,P=new Float32Array(n*3),G=new THREE.BufferGeometry(),q=rng(4),drop=(i,top)=>{const a=q()*TAU,d=Math.sqrt(q())*.98,y=Math.sqrt(1.12*1.12-d*d);P.set([Math.cos(a)*d,top?y*.96:-.8+q()*(y+.8),Math.sin(a)*d],i*3)};for(let i=0;i<n;i++)drop(i);G.setAttribute('position',new THREE.BufferAttribute(P,3));const pt=new THREE.Points(G,new THREE.PointsMaterial({size:.05,map:dot,transparent:true,depthWrite:false,color:'#fff'}));pt.position.y=cy;pt.renderOrder=3;pt.frustumCulled=false;g.add(pt);
+    return{g,classic:1,pit:[0,1],key:[1.5,.5,.1,1],tt:[0,1.06,z0,.83],cam:[1.42,2.0,2.15,1],table:1,light:[0,2.6,.3,2],tick(b,dt){if(calm)return;const w=on?.9:.12;for(let i=0;i<n;i++){const k=i*3,x=P[k],z=P[k+2];P[k]+=(-z*w+Math.sin(b*3+i)*.12)*dt;P[k+2]+=(x*w+Math.cos(b*3+i*2)*.12)*dt;P[k+1]-=(.16+.16*((i*.37)%1))*dt;if(P[k+1]<-.83||P[k]**2+P[k+1]**2+P[k+2]**2>1.24)drop(i,1)}G.attributes.position.needsUpdate=true}}},
+  egg(){ /* an enamelled egg that opens while the music plays */
+    const g=new THREE.Group(),R=1.0,Hh=1.24,cy=2.16,pr=(k=1)=>[...Array(33)].map((_,i)=>{const a=PI*i/32;return new THREE.Vector2(Math.max(0,Math.sin(a)*R*(1+.15*Math.cos(a))*k),cy-Math.cos(a)*Hh*k)});
+    turn([[0,-.2],[1.2,-.2],[1.2,-.1],[1.1,-.05],[1.06,.26],[1.12,.3],[1.12,.37],[0,.37]],wood,g,80);ringT(1.21,.02,-.1,brass,g);ringT(1.13,.024,.335,brass,g);around(18,1.09,(x,z,a)=>{const o=mesh(ball,brass,x,.1,z,g);o.scale.set(.05,.07,.05)},1,TAU-1);
+    turn([[.5,.37],[.46,.42],[.2,.5],[.13,.62],[.17,.72],[.42,.9],[.62,1.02],[.66,1.06]],brass,g,60);
+    for(let i=0;i<4;i++){const a=i*PI/2+PI/4,c=new THREE.CatmullRomCurve3([V(.84,.4,0),V(.92,.52,0),V(.76,.72,0),V(.8,.98,0),V(.86,1.2,0)].map(p=>p.applyAxisAngle(V(0,1,0),a)));mesh(new THREE.TubeGeometry(c,30,.035,10),brass,0,0,0,g);const f=mesh(ball,brass,Math.cos(a)*.84,.41,-Math.sin(a)*.84,g);f.scale.setScalar(.065)}
+    const gem=['#e8324a','#3a7bd8','#2fa86a','#fff'].map(c=>mat(c,.06,.1)),inner=enamelIn;
+    const shell=(p0,pl,m,p,ox=0)=>{const o=mesh(new THREE.LatheGeometry(pr(),Math.round(pl*16),p0,pl),m,-ox,0,0,p),b=mesh(new THREE.LatheGeometry(pr(.975),Math.round(pl*16),p0,pl),inner,-ox,0,0,p);b.castShadow=false;for(const e of[p0,p0+pl]){const c=new THREE.CatmullRomCurve3(pr().map(v=>V(Math.sin(e)*v.x-ox,v.y,Math.cos(e)*v.x)));mesh(new THREE.TubeGeometry(c,60,.02,8),brass,0,0,0,p)}
+      const n=Math.round(pl/TAU*24);for(let i=0;i<n;i++){const a=p0+(i+.5)*pl/n,w=R*1.035;const s=mesh(ball,gem[i%4],Math.sin(a)*w*(1+.012)-ox,cy-.12,Math.cos(a)*w*(1.012),p);s.scale.setScalar(.042);const t=mesh(new THREE.TorusGeometry(.05,.01,6,20),brass,Math.sin(a)*w-ox,cy-.12,Math.cos(a)*w,p);t.rotation.y=a}return o};
+    shell(PI/2,PI,enamel2,g);const L=new THREE.Group(),Q=new THREE.Group();L.position.x=-R;Q.position.x=R;g.add(L,Q);shell(0,PI/2,enamel,Q,R);shell(-PI/2,PI/2,enamel,L,-R);
+    turn([[.1,cy+Hh-.02],[.12,cy+Hh+.03],[.05,cy+Hh+.08]],brass,g,24);const top=mesh(new THREE.OctahedronGeometry(.11),gem[0],0,cy+Hh+.17,0,g);
+    turn([[.68,1.24],[.7,1.27],[0,1.27]],brass,g,50);
+    return{g,pit:[.86,.72],key:[1.08,.1,.3,.75],tt:[0,1.22,0,.84],cam:[1.72,2.14,2.4,.8],table:1,light:[0,2.9,.35,4],tick(b,dt){eggA+=((on?1:0)-eggA)*Math.min(1,dt*1.5);const a=eggA*1.95;L.rotation.y=-a;Q.rotation.y=a;top.rotation.y=b*.6}}}};
+  /* ---- put the chosen box on the table ---- */
+  const inL=new THREE.PointLight('#ffe6bc',0,6,1.6);sc.add(inL);
+  const CLASSIC={classic:1,lid:1,pit:[0,1],key:[1.5,.5,.1,1],tt:[0,.9,-.36,1],cam:[1.42,2.12,2.15,1],table:1};
+  const company=()=>{ringS?.free();ringS=null;if(!kit.group)return;const src=[];crew.forEach(p=>p.g.traverse(o=>{if(o.isMesh)src.push(o)}));const n=crew.length>1?6:8;ringS=swarm(src,kit.ring,n,1);ringS.n=n};
+  const setBox=id=>{if(kit?.g)B.remove(kit.g);kit=id==='classic'?CLASSIC:kits[id]??=KIT[id]();if(kit.g)B.add(kit.g);car.visible=!!kit.classic;lid.visible=stays.visible=!!kit.lid;pitS.visible=!kit.classic;
+    pit.position.z=kit.pit[0];pit.scale.setScalar(kit.pit[1]);key.position.set(...kit.key.slice(0,3));key.scale.setScalar(kit.key[3]);tt.position.set(...kit.tt.slice(0,3));tt.scale.setScalar(kit.tt[3]);tableG.scale.set(kit.table,1,kit.table);inL.intensity=kit.light?kit.light[3]:0;if(kit.light)inL.position.set(...kit.light.slice(0,3));eggA=on?1:0;company()};
+  const moveKit=(dt,b)=>{kit.tick?.(b,dt);if(ringS){const n=ringS.n,pair=n===6;tt.updateWorldMatrix(true,false);ringS.put(tt,[...Array(n)].map((_,i)=>at4(1.14,i/n*TAU,-.028,pair?b*TAU/4+i:b*TAU/8,pair?.66:.7)))}};
   /* ---- API ---- */
-  let yaw=-.3,pit=.27,vy=-.3,vp=.27;
+  let yaw=-.3,tilt=.27,vy=-.3,vp=.27;
   const size=()=>{const e=$('stage'),w=e.clientWidth||1,h=e.clientHeight||1;ren.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()};
-  const dist=()=>{const t=Math.tan(cam.fov*PI/360);return Math.max(2.12/t,2.15/(t*cam.aspect))+1.0};
-  let keyA=0,last=0,vis=[0,0],vpins=null;
+  const dist=()=>{const t=Math.tan(cam.fov*PI/360),c=kit.cam;return Math.max(c[1]/t,c[2]/(t*cam.aspect))+c[3]};
+  let slow=0,nf=0,sharp=Math.min(devicePixelRatio||1,2),keyA=0,last=0,vis=[0,0],vpins=null;
   const im=new THREE.Matrix4(),iq=new THREE.Quaternion(),is=V(1,1,1),X=V(1,0,0);
   const A={
     size,
     scene(s){room.set(s.sky).lerp(C(s.gnd),.45).multiplyScalar(.62);hemi.color.set(s.sky);hemi.groundColor.set(s.gnd);sun.color.set(s.key);rim.color.set(s.rim);table.color.set(s.table);fx=s.fx;const f=FX[fx];fm.color.set(f[0]);fm.size=f[1];fm.opacity=f[2];fm.map=fx==='petal'||fx==='leaf'?pet:dot;fm.blending=fx==='fly'?THREE.AdditiveBlending:THREE.NormalBlending;fm.needsUpdate=true},
-    wood(w){wood.map?.dispose();front.map?.dispose();wood.map=canvas(1024,512,(c,a,b)=>grain(c,a,b,w));front.map=canvas(1280,282,(c,a,b)=>ornate(c,a,b,w));wood.needsUpdate=front.needsUpdate=true;velvet.color.set(w.v)},
-    dance(id){clear();CAST[id]();act(vis[1])},
+    wood(w){wood.map?.dispose();front.map?.dispose();wood.map=canvas(1024,512,(c,a,b)=>grain(c,a,b,w));front.map=canvas(1280,282,(c,a,b)=>ornate(c,a,b,w));wood.needsUpdate=front.needsUpdate=true;velvet.color.set(w.v);velvet2.color.set(w.v);
+      const tx=(n,pale)=>{const t=canvas(256,1024,(c,a,b)=>{c.fillStyle=pale?grad(c,0,0,0,b,'#fff6e4','#fbe3cf','#f6d3c4'):grad(c,0,0,0,b,w.v,w.id==='ivory'?'#f0b8c0':w.v,w.v);c.fillRect(0,0,a,b);for(let y=-1;y<8;y++)for(let x=0;x<=1;x++){const X=x*a,Y=y*b/8+b/16;glow(c,a/2,Y,90,'#ffffff26','#ffffff00')}c.strokeStyle=pale?'#e2b25e':'#eec468';c.lineWidth=pale?5:9;for(let y=-1;y<9;y++){c.beginPath();c.moveTo(0,y*b/8);c.lineTo(a/2,(y+.5)*b/8);c.lineTo(a,y*b/8);c.moveTo(0,y*b/8);c.lineTo(a/2,(y-.5)*b/8);c.lineTo(a,y*b/8);c.stroke()}c.fillStyle='#f6d98a';for(let y=0;y<9;y++){for(const[x,o]of[[0,0],[a,0],[a/2,.5]]){for(let k=0;k<4;k++){c.beginPath();c.ellipse(x+Math.cos(k*PI/2)*13,(y+o)*b/8+Math.sin(k*PI/2)*13,11,11,0,0,TAU);c.fill()}}c.beginPath();for(let k=0;k<6;k++){const q=k/6*TAU;c.moveTo(a/2,y*b/8);c.ellipse(a/2+Math.cos(q)*13,y*b/8+Math.sin(q)*13,8,8,0,0,TAU)}c.fill()}});t.wrapS=THREE.RepeatWrapping;t.repeat.set(n,1);return t};
+      enamelIn.map?.dispose();enamelIn.map=tx(4,1);enamelIn.needsUpdate=true;enamel.map?.dispose();enamel2.map?.dispose();enamel.map=tx(4);enamel2.map=tx(8);enamel.needsUpdate=enamel2.needsUpdate=true},
+    box(id){setBox(id)},
+    dance(id){ringS?.free();ringS=null;clear();CAST[id]();act(vis[1]);if(kit)company()},
     tune(t){const n=t.keys.length,x=k=>(n-1?k/(n-1)-.5:0)*(DL-.16);let c=0;for(const e of t.ev){const a=PI/2-TAU*e.p/t.L;iq.setFromAxisAngle(X,a);im.compose(V(x(t.keys.indexOf(e.k)),Math.cos(a)*(dr+.014),Math.sin(a)*(dr+.014)),iq,is);if(c<600)pins.setMatrixAt(c++,im)}pins.count=c;pins.instanceMatrix.needsUpdate=true;pins.computeBoundingSphere();
       tines.forEach(q=>{comb.remove(q.g);q.m.geometry.dispose()});const w=(DL-.1)/n;tines=t.keys.map((k,i)=>{const g=new THREE.Group();g.position.set(x(i),0,-.02);comb.add(g);const m=box(w*.72,.016,.17,steel,0,0,-.085,g);return{g,m,v:0}})},
-    frame(ms){const dt=Math.min(.05,(ms-last)/1000||0);last=ms;const t=ms/1000;
+    frame(ms){const gap=ms-last,dt=Math.min(.05,gap/1000||0);last=ms;
+      /* a slow phone: draw a little less sharply, in steps, to keep the dance smooth */
+      if(gap<400){slow+=gap;if(++nf===50){if(slow/50>36&&sharp>1){sharp=Math.max(1,sharp-.5);ren.setPixelRatio(sharp);size()}nf=slow=0}}else nf=slow=0;
+      const t=ms/1000;
       if(ac&&crumbs.length){const n=ac.currentTime;let c=null;for(const q of crumbs){if(q[0]<=n)c=q;else{if(c){const k=(n-c[0])/(q[0]-c[0]);if(q[1]>c[1])c=[n,c[1]+(q[1]-c[1])*k,c[2]+(q[2]-c[2])*k]}break}}if(c)vis=[c[1],c[2]];
         while(hits.length&&hits[0][0]<=n){const h=hits.shift();if(tines[h[1]])tines[h[1]].v=1}}
-      const th=TAU*vis[0]/tune().L;drum.rotation.x=th;g2w.rotation.x=-th*2+.1;tt.rotation.y=vis[1]*TAU/5;act(vis[1]);
+      const th=TAU*vis[0]/tune().L;drum.rotation.x=th;g2w.rotation.x=-th*2+.1;tt.rotation.y=vis[1]*TAU/5;act(vis[1]);moveKit(dt,vis[1]);
       for(const q of tines)if(q.v>.01){q.v*=Math.exp(-dt*9);q.g.rotation.x=q.v*.22*Math.sin(t*70)}
       if(winding>0){winding=Math.max(0,winding-dt*1.4);keyA+=dt*9}else if(on)keyA-=dt*.25;key.rotation.x=keyA;
-      if(!calm)air(dt,t);yaw+=(vy-yaw)*Math.min(1,dt*8);pit+=(vp-pit)*Math.min(1,dt*8);const d=dist(),Y=1.42;cam.position.set(-Math.sin(yaw)*Math.cos(pit)*d+.08,Y+Math.sin(pit)*d,Math.cos(yaw)*Math.cos(pit)*d);cam.lookAt(.08,Y,0);ren.render(sc,cam)},
+      if(!calm)air(dt,t);yaw+=(vy-yaw)*Math.min(1,dt*8);tilt+=(vp-tilt)*Math.min(1,dt*8);const d=dist(),Y=kit.cam[0];cam.position.set(-Math.sin(yaw)*Math.cos(tilt)*d+.08,Y+Math.sin(tilt)*d,Math.cos(yaw)*Math.cos(tilt)*d);cam.lookAt(.08,Y,0);ren.render(sc,cam)},
     turn(dx,dy){vy=clamp(vy+dx*.006,-1.0,1.0);vp=clamp(vp+dy*.004,.08,.75)},
     onKey(x,y){const r=ren.domElement.getBoundingClientRect(),q=new THREE.Raycaster();q.setFromCamera(new THREE.Vector2((x-r.left)/r.width*2-1,1-(y-r.top)/r.height*2),cam);hit.updateWorldMatrix(true,false);return q.intersectObject(hit).length>0}};
-  A.scene(SCENES[S.scene]);A.wood(WOOD[S.wood]);A.dance(DANCERS[S.dance].id);A.tune(tune());size();return A}
+  A.scene(SCENES[S.scene]);A.wood(WOOD[S.wood]);A.dance(DANCERS[S.dance].id);A.box(BOXES[S.box].id);A.tune(tune());size();return A}
 
 /* ---------- controls ---------- */
 const APP_URL='https://stanleywoosweeleong.github.io/MusicBox/';
@@ -705,14 +800,15 @@ function words(){const w=T[S.lang||'en'],L=LI[S.lang||'en'];document.documentEle
   $('p1').innerHTML=DANCERS.map((t,i)=>`<button data-i="${i}"><b>${t.n[L]}</b><small>${t.two?w.two:w.one}</small></button>`).join('');
   $('p2').innerHTML=SCENES.map((t,i)=>`<button class="pic" data-i="${i}"><canvas width="260" height="130"></canvas>${t.n[L]}</button>`).join('');
   [...$('p2').children].forEach((b,i)=>{b.firstChild.getContext('2d').drawImage(thumb(i),0,0)});
-  for(const[id,a]of[['wood',WOOD],['speed',SPEED],['len',LEN],['order',ORDER]]){$(id).innerHTML=a.map((t,i)=>`<button data-i="${i}">${t.n[L]}</button>`).join('');press(id,id)}
+  for(const[id,a]of[['box',BOXES],['wood',WOOD],['speed',SPEED],['len',LEN],['order',ORDER]]){$(id).innerHTML=a.map((t,i)=>`<button data-i="${i}">${t.n[L]}</button>`).join('');press(id,id)}
   press('p1','dance');press('p2','scene');press('p4','ev');newTune();playIcon()}
 function showTab(i){tab=i;document.querySelectorAll('[role=tab]').forEach(b=>b.setAttribute('aria-selected',+b.dataset.p===i));for(let k=0;k<5;k++)$('p'+k).hidden=k!==i;const a=$('p'+i).querySelector('[aria-pressed=true]');if(i!==3&&a)$('p'+i).scrollLeft=a.offsetLeft-$('p'+i).offsetLeft-40}
 const grp=(id,f)=>$(id).addEventListener('click',e=>{const b=e.target.closest('button');if(b)f(+b.dataset.i)});
-grp('p4',i=>{const e=EVENTS[i];S.ev=i;S.scene=e.sc;S.dance=e.d;press('p4','ev');press('p1','dance');press('p2','scene');G?.scene(SCENES[S.scene]);G?.dance(DANCERS[S.dance].id);skin();choose(e.t[0]);if(!on)start()});
+grp('p4',i=>{const e=EVENTS[i];S.ev=i;S.scene=e.sc;S.dance=e.d;S.box=e.b;press('box','box');press('p4','ev');press('p1','dance');press('p2','scene');G?.scene(SCENES[S.scene]);G?.dance(DANCERS[S.dance].id);G?.box(BOXES[S.box].id);skin();choose(e.t[0]);if(!on)start()});
 grp('p0',i=>{S.ev=-1;press('p4','ev');choose(i);if(!on)start()});
 grp('p1',i=>{S.dance=i;save();press('p1','dance');G?.dance(DANCERS[i].id)});
 grp('p2',i=>{S.scene=i;save();press('p2','scene');G?.scene(SCENES[i]);skin()});
+grp('box',i=>{S.box=i;save();press('box','box');G?.box(BOXES[i].id)});
 grp('wood',i=>{S.wood=i;save();press('wood','wood');G?.wood(WOOD[i])});
 grp('speed',i=>{S.speed=i;save();press('speed','speed')});
 grp('len',i=>{S.len=i;save();press('len','len');if(spring>0)spring=full()});
